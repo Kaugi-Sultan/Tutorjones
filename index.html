@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
 
 <!--  PRIMARY SEO  -->
 <title>TutorJones | ATI TEAS, HESI A2 & Nursing Exam Prep</title>
@@ -617,7 +618,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   position:relative;
   isolation:isolate;
   width:100%;
-  background:#17324D;
+  background:linear-gradient(135deg,#17324D 0%,#176A78 100%);
   border:1px solid rgba(23,50,77,.12);
   border-radius:16px;
   padding:18px;
@@ -638,17 +639,13 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
 .proof-kicker{color:#D7E7F0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .proof-status{display:inline-flex;align-items:center;gap:7px;color:#EAF5F0;background:rgba(79,144,120,.18);border:1px solid rgba(174,215,198,.24);border-radius:999px;padding:6px 9px;font-size:.68rem;font-weight:700}
 .proof-status i{color:#9FD3BE;font-size:.58rem}
-.proof-main{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}
+.proof-main{display:grid;grid-template-columns:1fr;gap:10px}
 .proof-next{background:#F7FAFC;border-radius:13px;padding:16px}
 .proof-next-label{color:#4F9078;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .proof-next h3{color:#17324D;font-size:1.18rem;line-height:1.2;margin:7px 0 5px}
 .proof-next p{color:#64748B;font-size:.76rem;line-height:1.5;margin:0}
-.proof-price{background:#EDF6FA;border:1px solid #DCE6EA;border-radius:13px;padding:14px 12px;display:flex;flex-direction:column;justify-content:center}
-.proof-price span{color:#64748B;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
-.proof-price strong{color:#17324D;font-family:var(--font-head);font-size:2.15rem;line-height:1;margin:6px 0 5px}
-.proof-price small{color:#64748B;font-size:.72rem}
-.proof-timeline{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 14px;background:rgba(255,255,255,.055);border:1px solid rgba(220,230,234,.12);border-radius:13px}
-.proof-step{position:relative;min-height:82px;padding:13px 12px 12px}
+.proof-timeline{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 12px;background:rgba(255,255,255,.055);border:1px solid rgba(220,230,234,.12);border-radius:13px}
+.proof-step{position:relative;min-height:72px;padding:10px 12px}
 .proof-step:not(:last-child){border-right:1px solid rgba(220,230,234,.12)}
 .proof-step-num{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#63A4C9;color:#17324D;font-size:.68rem;font-weight:900;margin-bottom:8px}
 .proof-step strong{display:block;color:#fff;font-size:.76rem;line-height:1.25}
@@ -681,12 +678,11 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   .hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)}
   .hero{padding:132px 0 88px}
   .pricing-teaser{max-width:620px}
-  .hero-proof{align-self:stretch}
+  .hero-proof{align-self:center;max-width:520px;justify-self:end}
   .service-showcase .svc-card{min-height:330px}
 }
 @media(min-width:641px) and (max-width:899px){
   .hero-proof{max-width:620px;margin-inline:auto}
-  .proof-main{grid-template-columns:minmax(0,1fr) 160px}
 }
 @media(max-width:640px){
   .hero{padding:96px 0 48px}
@@ -705,7 +701,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   .hero-proof{
     position:relative;
     isolation:isolate;
-    background:#17324D;
+    background:linear-gradient(135deg,#17324D 0%,#176A78 100%);
     border:1px solid rgba(23,50,77,.12);
     border-radius:20px;
     padding:18px;
@@ -751,7 +747,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   .proof-status i{color:#9FD3BE;font-size:.58rem}
   .proof-main{
     display:grid;
-    grid-template-columns:minmax(0,1fr) 150px;
+    grid-template-columns:1fr;
     gap:10px
   }
   .proof-next{
@@ -778,30 +774,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     line-height:1.5;
     margin:0
   }
-  .proof-price{
-    background:#EDF6FA;
-    border:1px solid #DCE6EA;
-    border-radius:13px;
-    padding:14px 12px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center
-  }
-  .proof-price span{
-    color:#64748B;
-    font-size:.66rem;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.07em
-  }
-  .proof-price strong{
-    color:#17324D;
-    font-family:var(--font-head);
-    font-size:2.15rem;
-    line-height:1;
-    margin:6px 0 5px
-  }
-  .proof-price small{color:#64748B;font-size:.72rem}
   .proof-timeline{
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -856,16 +828,14 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
 
   @media(min-width:900px){
     .hero-inner{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr)}
-    .hero-proof{align-self:stretch}
+    .hero-proof{align-self:center}
     .hero h1{font-size:clamp(3.05rem,5vw,4.35rem)}
   }
   @media(max-width:640px){
     .hero-proof{padding:12px;border-radius:16px}
-    .proof-main{grid-template-columns:minmax(0,1fr) 118px}
+    .proof-main{grid-template-columns:1fr}
     .proof-next{padding:13px}
     .proof-next h3{font-size:1.02rem}
-    .proof-price{padding:12px 9px}
-    .proof-price strong{font-size:1.75rem}
     .proof-timeline{grid-template-columns:repeat(3,1fr)}
     .proof-step{min-height:76px;padding:10px 7px}
     .proof-step strong{font-size:.69rem}
@@ -1699,9 +1669,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <div class="container">
       <div class="hero-inner">
         <div class="hero-content">
-          <div class="hero-badge"><div class="dot"></div>Nursing Exam Tutors Â· Est. 2018</div>
-          <h1>Pass Your ATI TEAS, HESI A2 &amp; All Nursing Proctored Exams <span>on the First Attempt</span></h1>
-          <p>Bridge the gap between exam anxiety and exam-day confidence with focused preparation, practice resources, and personal support for ATI TEAS, HESI A2, GED, NCLEX and nursing exams.</p>
+          <h1>Build Confidence for ATI TEAS, HESI A2 &amp; Nursing Exams <span>with TutorJones</span></h1>
+          <p>Bridge the gap between exam anxiety and exam-day confidence with one-to-one tutoring, structured study plans, and original practice resources for ATI TEAS, HESI A2, GED, NCLEX and nursing exams.</p>
           <div class="hero-cta">
             <button onclick="showPage('contact')" class="btn btn-primary" style="font-size:.98rem;padding:13px 26px"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Book Now</button>
             <a href="https://wa.me/17187196887?text=Hello%2C%20I%20would%20like%20help%20preparing%20for%20an%20exam." class="btn btn-whatsapp" style="font-size:.98rem;padding:13px 26px" target="_blank"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
@@ -1723,11 +1692,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
               <div class="proof-next-label">Major exams covered</div>
               <h3>ATI TEAS / HESI A2</h3>
               <p>GED, NCLEX and all nursing exams.</p>
-            </div>
-            <div class="proof-price">
-              <span>Starting at</span>
-              <strong>$60</strong>
-              <small>/ service</small>
             </div>
           </div>
           <div class="proof-timeline" aria-label="Three step process">
@@ -1785,34 +1749,34 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <section style="background:var(--bg);padding:80px 0">
     <div class="container">
       <div class="section-header" style="text-align:center">
-        <div class="section-label">What We Do</div>
-        <h2 class="section-title">Four Ways We Support Your Preparation</h2>
-        <p class="section-sub" style="margin:0 auto">Confidential, ethical tutoring and study resources tailored to your goals.</p>
+        <div class="section-label">Exam Preparation</div>
+        <h2 class="section-title">Four Ways to Build Exam-Day Confidence</h2>
+        <p class="section-sub" style="margin:0 auto">Focused tutoring and original practice to help you prepare calmly, confidently, and independently.</p>
       </div>
       <div class="service-showcase" style="margin-top:28px">
         <div class="svc-card" data-index="01" style="text-align:center;cursor:pointer" onclick="showPage('services')">
           <div class="s-icon" style="background:#EDF6FA;margin:0 auto 16px"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div>
-          <h3>Exam Preparation</h3>
-          <p>Focused preparation for ATI TEAS, HESI A2, GED, NCLEX and nursing exams through structured study plans and practice resources.</p>
-          <button class="book-btn" style="margin:0 auto">Explore Exam Prep</button>
+          <h3>Personalized Study Plans</h3>
+          <p>Turn your exam date, goals, and challenging topics into a practical study plan for ATI TEAS, HESI A2, GED, or NCLEX.</p>
+          <button class="book-btn" style="margin:0 auto">Plan Your Preparation</button>
         </div>
         <div class="svc-card" data-index="02" style="text-align:center;cursor:pointer" onclick="showPage('services')">
           <div class="s-icon" style="background:#EDF7F1;margin:0 auto 16px"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
-          <h3>Nursing Course Tutoring</h3>
-          <p>Focused explanations, study planning, feedback, and course review led by experienced tutors.</p>
-          <button class="book-btn" style="margin:0 auto">Explore Tutoring</button>
+          <h3>Original Exam-Style Practice</h3>
+          <p>Strengthen recall and reasoning with original practice questions based on published exam objectives.</p>
+          <button class="book-btn" style="margin:0 auto">Explore Practice</button>
         </div>
         <div class="svc-card" data-index="03" style="text-align:center;cursor:pointer" onclick="showPage('services')">
           <div class="s-icon" style="background:#FFF7ED;margin:0 auto 16px"><i class="fa-solid fa-pen" aria-hidden="true"></i></div>
-          <h3>Assignment Coaching</h3>
-          <p>Guidance on research, structure, feedback, and independent completion of your academic work.</p>
-          <button class="book-btn" style="margin:0 auto">Explore Coaching</button>
+          <h3>Timed Readiness Sessions</h3>
+          <p>Practice pacing and question strategy in timed study sessions that help you feel more prepared for exam day.</p>
+          <button class="book-btn" style="margin:0 auto">Build Test-Day Skills</button>
         </div>
         <div class="svc-card" data-index="04" style="text-align:center;cursor:pointer" onclick="showPage('services');switchSvcTab('materials',document.getElementById('tab-materials'))">
           <div class="s-icon" style="background:#EEF3F8;margin:0 auto 16px"><i class="fa-solid fa-book" aria-hidden="true"></i></div>
-          <h3>Buy Exam Materials</h3>
-          <p>Find exam study guides, revision notes, and practice resources for your subject and course.</p>
-          <button class="book-btn" style="margin:0 auto">Explore Study Materials</button>
+          <h3>Study Guides &amp; Materials</h3>
+          <p>Purchase focused review guides, revision notes, and original practice resources for your exam preparation.</p>
+          <button class="book-btn" style="margin:0 auto">Browse Study Materials</button>
         </div>
       </div>
     </div>
@@ -1827,8 +1791,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   <div style="padding:100px 0 60px;background:#F5F7FA">
     <div class="container">
       <div class="section-label">Our Services</div>
-      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--navy);margin-bottom:12px">Ethical Support for Stronger Exam Preparation</h2>
-      <p style="color:var(--gray);font-size:1rem;max-width:520px;line-height:1.75">Personal tutoring, legitimate practice resources, and nursing coursework support available 24/7.</p>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--navy);margin-bottom:12px">Bridge Exam Anxiety and Exam-Day Confidence</h2>
+      <p style="color:var(--gray);font-size:1rem;max-width:620px;line-height:1.75">Get personalized tutoring, original exam-style practice, and timed preparation for ATI TEAS, HESI A2, GED, NCLEX, and nursing exams. Support is for preparation before exam day; we do not assist during live exams or provide protected exam questions.</p>
     </div>
   </div>
   <section style="background:var(--bg);padding:60px 0">
@@ -1837,14 +1801,14 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
         <button class="svc-tab active" onclick="switchSvcTab('exams',this)"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Exam Preparation</button>
         <button class="svc-tab" onclick="switchSvcTab('classes',this)"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Nursing Course Tutoring</button>
         <button class="svc-tab" onclick="switchSvcTab('assignments',this)"><i class="fa-solid fa-pen" aria-hidden="true"></i> Assignment Coaching</button>
-        <button class="svc-tab" id="tab-materials" onclick="switchSvcTab('materials',this)"><i class="fa-solid fa-book" aria-hidden="true"></i> Study Materials</button>
+        <button class="svc-tab" id="tab-materials" onclick="switchSvcTab('materials',this)"><i class="fa-solid fa-book" aria-hidden="true"></i> Buy Study Materials</button>
       </div>
       <div class="svc-panel active" id="svc-exams">
-        <div class="svc-card"><div class="s-icon" style="background:#EDF6FA"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div><h3>Exam Preparation</h3><p>Structured study plans, practice questions and review sessions that follow your exam syllabus.</p><div class="tags"><span class="tag">ATI TEAS</span><span class="tag">HESI A2</span><span class="tag">NCLEX</span><span class="tag">GED</span></div><button class="book-btn" onclick="showPage('contact')">Book This Service</button></div>
-        <div class="svc-card"><div class="s-icon" style="background:#EDF7F1"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div><h3>Certification Readiness</h3><p>Structured review, practice planning, and tutor feedback for nursing certifications and licensing exams.</p><div class="tags"><span class="tag">NCLEX</span><span class="tag">Nursing Certification</span><span class="tag">GED</span></div><button class="book-btn" onclick="showPage('contact')">Book This Service</button></div>
-        <div class="svc-card"><div class="s-icon" style="background:#FFF7ED"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div><h3>Health & Nursing Exams</h3><p>Specialised support for nursing entrance and certification exams from our health science experts.</p><div class="tags"><span class="tag">ATI TEAS</span><span class="tag">HESI</span><span class="tag">HESI A2</span><span class="tag">NCLEX Prep</span></div><button class="book-btn" onclick="showPage('contact')">Book This Service </button></div>
-        <div class="svc-card"><div class="s-icon" style="background:#FDF4FF"><i class="fa-solid fa-lock" aria-hidden="true"></i></div><h3>Course &amp; LMS Study Support</h3><p>Study guidance and explanation of course concepts across major learning platforms, within academic rules.</p><div class="tags"><span class="tag">Canvas</span><span class="tag">Blackboard</span><span class="tag">Moodle</span><span class="tag">D2L</span></div><button class="book-btn" onclick="showPage('contact')">Book This Service</button></div>
-        <div class="svc-card"><div class="s-icon" style="background:#FEF3C7"><i class="fa-solid fa-plus" aria-hidden="true"></i></div><h3>Other Exam Subjects</h3><p>Tell us which nursing or academic exam you are preparing for. We will confirm an ethical tutoring plan that fits your goals.</p><div class="tags"><span class="tag">Any Subject</span><span class="tag">Custom Plan</span><span class="tag">Just Ask</span></div><button class="book-btn" onclick="showPage('contact')">Tell Us Your Exam</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#EDF6FA"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div><h3>Personalized Study Plans</h3><p>Build a realistic schedule around your exam date, target areas, and available study time.</p><div class="tags"><span class="tag">ATI TEAS</span><span class="tag">HESI A2</span><span class="tag">NCLEX</span><span class="tag">GED</span></div><button class="book-btn" onclick="showPage('contact')">Plan Your Preparation</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#EDF7F1"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div><h3>Original Exam-Style Practice</h3><p>Work through original practice questions aligned with public exam objectives, with explanations that build understanding.</p><div class="tags"><span class="tag">Original Questions</span><span class="tag">Answer Explanations</span></div><button class="book-btn" onclick="showPage('contact')">Explore Practice</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#FFF7ED"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></div><h3>Timed Readiness Sessions</h3><p>Practice pacing, focus, and question strategy in timed study sessions before exam day.</p><div class="tags"><span class="tag">Pacing</span><span class="tag">Test Strategy</span></div><button class="book-btn" onclick="showPage('contact')">Build Test-Day Skills</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#FDF4FF"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div><h3>Test-Anxiety Strategy</h3><p>Develop practical routines for managing nerves, staying focused, and approaching challenging questions calmly.</p><div class="tags"><span class="tag">Confidence</span><span class="tag">Focus</span></div><button class="book-btn" onclick="showPage('contact')">Explore Strategies</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#FEF3C7"><i class="fa-solid fa-user-nurse" aria-hidden="true"></i></div><h3>Nursing Exam Review</h3><p>Review nursing concepts and strengthen clinical reasoning with tutor-led explanations and original practice.</p><div class="tags"><span class="tag">NCLEX</span><span class="tag">Nursing Exams</span></div><button class="book-btn" onclick="showPage('contact')">Book a Review</button></div>
       </div>
       <div class="svc-panel" id="svc-classes">
         <div class="svc-card"><div class="s-icon" style="background:#EDF6FA"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div><h3>Study Planning</h3><p>Build a realistic weekly plan for lectures, readings, discussions, and revision.</p><div class="tags"><span class="tag">Planning</span><span class="tag">Discussions</span><span class="tag">Revision</span></div><button class="book-btn" onclick="showPage('contact')">Book This Service</button></div>
@@ -1859,9 +1823,9 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
         <div class="svc-card"><div class="s-icon" style="background:#FEF3C7"><i class="fa-solid fa-plus" aria-hidden="true"></i></div><h3>Other Assignment Types</h3><p>Need help with something not listed here  a presentation, a portfolio, a thesis chapter, or anything else academic? Tell us the details and we'll match you with the right expert.</p><div class="tags"><span class="tag">Any Subject</span><span class="tag">Any Format</span><span class="tag">Just Ask</span></div><button class="book-btn" onclick="showPage('contact')">Tell Us What You Need </button></div>
       </div>
       <div class="svc-panel" id="svc-materials">
-        <div class="svc-card"><div class="s-icon" style="background:#EEF3F8"><i class="fa-solid fa-book" aria-hidden="true"></i></div><h3>Study Guides</h3><p>Get focused guides to help you review key concepts for your subject. Contact us to check available topics and formats.</p><div class="tags"><span class="tag">Subject Guides</span><span class="tag">Course Review</span></div><button class="book-btn" onclick="showPage('contact')">Ask About Study Guides </button></div>
-        <div class="svc-card"><div class="s-icon" style="background:#EEF3F8"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><h3>Revision Notes</h3><p>Find organized notes for reviewing course topics. Tell us your course and the material you need.</p><div class="tags"><span class="tag">Course Notes</span><span class="tag">Topic Review</span></div><button class="book-btn" onclick="showPage('contact')">Ask About Notes </button></div>
-        <div class="svc-card"><div class="s-icon" style="background:#EEF3F8"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div><h3>Practice Resources</h3><p>Ask about practice materials to support your own study and preparation.</p><div class="tags"><span class="tag">Practice Questions</span><span class="tag">Study Resources</span></div><button class="book-btn" onclick="showPage('contact')">Ask About Resources </button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#EEF3F8"><i class="fa-solid fa-book" aria-hidden="true"></i></div><h3>Exam Study Guides</h3><p>Purchase focused guides for reviewing topics covered by ATI TEAS, HESI A2, GED, NCLEX, and nursing exams. Contact us to confirm current topics and formats.</p><div class="tags"><span class="tag">ATI TEAS</span><span class="tag">HESI A2</span><span class="tag">NCLEX</span><span class="tag">GED</span></div><button class="book-btn" onclick="showPage('contact')">Ask to Purchase</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#EEF3F8"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><h3>Revision Notes</h3><p>Buy organized notes to review nursing and exam-preparation concepts at your own pace.</p><div class="tags"><span class="tag">Course Notes</span><span class="tag">Topic Review</span></div><button class="book-btn" onclick="showPage('contact')">Ask to Purchase</button></div>
+        <div class="svc-card"><div class="s-icon" style="background:#EEF3F8"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div><h3>Original Practice Packs</h3><p>Purchase original practice questions and explanations designed to support study against published exam objectives, not actual or protected exam items.</p><div class="tags"><span class="tag">Original Questions</span><span class="tag">Answer Explanations</span></div><button class="book-btn" onclick="showPage('contact')">Ask to Purchase</button></div>
       </div>
     </div>
   </section>
@@ -1881,10 +1845,10 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   <section style="background:#fff;padding:60px 0">
     <div class="container">
       <div class="steps-full">
-        <div class="step-full"><div class="sn">01</div><div class="sc"><div class="si"><i class="bi bi-chat-dots" aria-hidden="true"></i></div><h3>Hit the Live Chat Button:</h3><p>Click the chat icon right here on the page to connect instantly with our support team.</p><div class="step-tips"><p><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp is also available for a quick conversation.</p></div></div></div>
+        <div class="step-full"><div class="sn">01</div><div class="sc"><div class="si"><i class="bi bi-chat-dots" aria-hidden="true"></i></div><h3>Start a Live Chat:</h3><p>Click the chat icon on the page to connect with our support team and tell us what you are preparing for.</p><div class="step-tips"><p><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp is also available for a quick conversation.</p></div></div></div>
         <div class="step-full"><div class="sn">02</div><div class="sc"><div class="si"><i class="bi bi-journal-medical" aria-hidden="true"></i></div><h3>Tell Us Which Exam You're Taking:</h3><p>Let us know whether you are preparing for the ATI TEAS 7, HESI A2, NCLEX, or a specific nursing school exam.</p><div class="step-tips"><p><i class="bi bi-bullseye" aria-hidden="true"></i> Share your target score, exam date and weakest topics so we can personalise your plan.</p></div></div></div>
-        <div class="step-full"><div class="sn">03</div><div class="sc"><div class="si"><i class="bi bi-laptop" aria-hidden="true"></i></div><h3>Do a Computer Test Run:</h3><p>See how we connect remotely to your laptop so everything is set up and ready to go smoothly before the exam.</p><div class="step-tips"><p><i class="bi bi-check2-circle" aria-hidden="true"></i> We confirm the topics and legitimate resources you should prioritise.</p></div></div></div>
-        <div class="step-full"><div class="sn">04</div><div class="sc"><div class="si"><i class="bi bi-mortarboard" aria-hidden="true"></i></div><h3>Get It Done:</h3><p>Follow your personalised study plan, complete practice sessions and enter exam day with a focused, confident strategy.</p><div class="step-tips"><p><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Preparation is most effective when it is consistent and tailored to your exam.</p></div></div></div>
+        <div class="step-full"><div class="sn">03</div><div class="sc"><div class="si"><i class="bi bi-journal-check" aria-hidden="true"></i></div><h3>Practice with a Tutor:</h3><p>Review key concepts, work through original practice questions, and get feedback on pacing and test strategy.</p><div class="step-tips"><p><i class="bi bi-check2-circle" aria-hidden="true"></i> Practice resources support learning and are not live or proprietary exam questions.</p></div></div></div>
+        <div class="step-full"><div class="sn">04</div><div class="sc"><div class="si"><i class="bi bi-mortarboard" aria-hidden="true"></i></div><h3>Follow Your Study Plan:</h3><p>Use your plan and review notes to study independently and go into exam day better prepared.</p><div class="step-tips"><p><i class="bi bi-arrow-repeat" aria-hidden="true"></i> We coach and support your learning; you complete your own exams and graded assessments.</p></div></div></div>
       </div>
       <div style="margin-top:48px;text-align:center"><button onclick="showPage('contact')" class="btn btn-primary" style="font-size:1rem;padding:14px 32px"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Start Your Booking Now</button></div>
     </div>
@@ -1910,14 +1874,14 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <div class="container" style="padding-top:30px">
       <div class="section-label" style="background:rgba(99,164,201,0.2);color:#EDF6FA">Why Choose Us</div>
       <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:12px">Why Choose TutorJones?</h2>
-      <p style="font-size:1rem;color:rgba(255,255,255,0.65);max-width:520px;line-height:1.75">100% guaranteed,secure and very confidential.</p>
+      <p style="font-size:1rem;color:rgba(255,255,255,0.65);max-width:520px;line-height:1.75">Personalized, confidential academic support to help you prepare with confidence and integrity.</p>
     </div>
   </div>
   <div class="why-bg">
     <div class="container">
       <div class="why-grid-full">
         <div class="why-card"><div class="why-icon"><i class="bi bi-clock" aria-hidden="true"></i></div><h3>Consistent Support</h3><p>Responsive tutoring and preparation guidance across time zones, deadlines, and study schedules.</p></div>
-        <div class="why-card"><div class="why-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div><h3>Strictly Confidential</h3><p>Your identity and data protected with enterprise-grade security. Zero data sharing  guaranteed.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div><h3>Respectful of Your Privacy</h3><p>We handle your contact details with care and use them to coordinate your tutoring and support.</p></div>
         <div class="why-card"><div class="why-icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></div><h3>Lightning Fast Response</h3><p>We respond to all enquiries within 15 minutes. No waiting around when time matters most.</p></div>
         <div class="why-card"><div class="why-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></div><h3>Experienced Tutors</h3><p>Our subject specialists bring strong academic and professional experience to focused study support.</p></div>
         <div class="why-card"><div class="why-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></div><h3>Affordable Pricing</h3><p>Competitive, transparent pricing with no hidden fees and flexible payment options.</p></div>
@@ -1933,7 +1897,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
   </div>
   <section style="background:#fff;padding:60px 0">
     <div class="container">
-      <div class="section-header" style="text-align:center"><div class="section-label">Student Reviews</div><h2 class="section-title">What Our Students Report</h2><p class="section-sub" style="margin:0 auto">Reported student experiences, shared with care. New reviews appear here after review.</p></div>
+      <div class="section-header" style="text-align:center"><div class="section-label">Student Reviews</div><h2 class="section-title">Student Success Stories</h2><p class="section-sub" style="margin:0 auto">Reported student experiences, shared with care. New reviews appear here after review.</p></div>
       <div class="testi-grid" id="testimonialsGrid">
         <!-- Seed testimonials shown first; live feedback is prepended dynamically -->
         <div class="testi-card"><div class="stars">*****</div><p class="testi-text">"I failed the TEAS twice before finding TutorJones. A personal study plan, practice review, and regular feedback helped me improve from 64% to 96%!"</p><div class="testi-author"><div class="avatar">SM</div><div class="author-info"><strong>Sarah M.</strong><span>United States | BSN Student</span></div></div></div>
@@ -2124,8 +2088,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
       <div class="section-header"><div class="section-label">FAQ</div><h2 class="section-title">Frequently Asked Questions</h2></div>
       <div class="faq-list">
         <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How does nursing exam preparation work? <span class="arrow">+</span></div><div class="faq-a">We discuss your exam, deadline, target score and weak areas, then recommend a focused preparation plan and relevant practice resources. All support is educational and follows exam and institution rules.</div></div>
-        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you provide proprietary exam questions? <span class="arrow">+</span></div><div class="faq-a">No. We provide legitimate practice questions and study resources aligned with public exam objectives and common formats. We do not distribute proprietary questions or provide unauthorized exam access.</div></div>
-        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer help with nursing classes? <span class="arrow">+</span></div><div class="faq-a">Yes. Beyond entrance and licensure exams, we can support nursing coursework, assignments, study planning and review. The exact scope is confirmed with you before support begins.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you provide real exam questions? <span class="arrow">+</span></div><div class="faq-a">No. We use original or properly licensed practice materials aligned with published exam objectives. We do not distribute protected exam questions or provide unauthorized exam access.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer help with specific nursing school classes? <span class="arrow">+</span></div><div class="faq-a">Yes. We provide tutoring, concept review, study planning, and feedback on nursing coursework. Students complete their own exams and graded assignments.</div></div>
         <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are my details kept confidential? <span class="arrow">+</span></div><div class="faq-a">Yes. We use confidential communication and do not share your personal details outside the support process. Please avoid sending passwords or sensitive account information.</div></div>
         <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can you handle urgent requests? <span class="arrow">+</span></div><div class="faq-a">We respond as quickly as possible. Contact us via WhatsApp at +1 718 719 6887 so we can confirm whether a realistic support plan is available for your deadline.</div></div>
       </div>
