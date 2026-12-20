@@ -20,33 +20,52 @@ export async function loginAction(formData: FormData): Promise<LoginState> {
   });
   if (!parsed.success) return { status: "error", error: "Enter a valid email address and password." };
 
-  const expectedEmail = adminEmail();
-  const passwordHash = verifyPasswordHashConfigured();
+  let expectedEmail: string;
+  let passwordHash: string;
+  try {
+    expectedEmail = adminEmail();
+    passwordHash = verifyPasswordHashConfigured();
+  } catch (configurationError) {
+    console.error("Editorial sign-in configuration is invalid.", configurationError);
+    return {
+      status: "error",
+      error: "Editorial sign-in is temporarily unavailable. Please contact the site administrator.",
+    };
+  }
   const email = parsed.data.email.toLowerCase();
   const throttleId = createHash("sha256").update(expectedEmail).digest("hex");
-  const record = await db.loginThrottle.findUnique({ where: { id: throttleId } });
   const now = new Date();
-  if (record?.lockedUntil && record.lockedUntil > now) {
-    return { status: "error", error: "Too many unsuccessful attempts. Try again in 15 minutes." };
-  }
-
-  const passwordMatches = await bcrypt.compare(parsed.data.password, passwordHash);
-  if (email !== expectedEmail || !passwordMatches) {
-    const failedAttempt = await db.loginThrottle.upsert({
-      where: { id: throttleId },
-      create: { id: throttleId, attempts: 1 },
-      update: { attempts: { increment: 1 } },
-    });
-    if (failedAttempt.attempts >= 8) {
-      await db.loginThrottle.update({
-        where: { id: throttleId },
-        data: { lockedUntil: new Date(now.getTime() + 15 * 60 * 1000) },
-      });
+  try {
+    const record = await db.loginThrottle.findUnique({ where: { id: throttleId } });
+    if (record?.lockedUntil && record.lockedUntil > now) {
+      return { status: "error", error: "Too many unsuccessful attempts. Try again in 15 minutes." };
     }
-    return { status: "error", error: "Email or password is incorrect." };
+
+    const passwordMatches = await bcrypt.compare(parsed.data.password, passwordHash);
+    if (email !== expectedEmail || !passwordMatches) {
+      const failedAttempt = await db.loginThrottle.upsert({
+        where: { id: throttleId },
+        create: { id: throttleId, attempts: 1 },
+        update: { attempts: { increment: 1 } },
+      });
+      if (failedAttempt.attempts >= 8) {
+        await db.loginThrottle.update({
+          where: { id: throttleId },
+          data: { lockedUntil: new Date(now.getTime() + 15 * 60 * 1000) },
+        });
+      }
+      return { status: "error", error: "Email or password is incorrect." };
+    }
+
+    await db.loginThrottle.deleteMany({ where: { id: throttleId } });
+  } catch (databaseError) {
+    console.error("Editorial sign-in could not access its database.", databaseError);
+    return {
+      status: "error",
+      error: "Editorial sign-in is unavailable because the database is not configured or reachable. Set DATABASE_URL and apply the database migrations.",
+    };
   }
 
-  await db.loginThrottle.deleteMany({ where: { id: throttleId } });
   await setAdminSession(expectedEmail);
   return { status: "success" };
 }

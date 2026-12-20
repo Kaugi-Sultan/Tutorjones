@@ -29,7 +29,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
     <section className="admin-page">
       <div className="shell">
         <div className="admin-topline">
-          <div><span className="eyebrow"><span className="eyebrow-line" /> THE EDITORIAL DESK</span><h1>Your notebook.</h1></div>
+          <div className="admin-heading-copy"><span className="eyebrow"><span className="eyebrow-line" /> THE EDITORIAL DESK</span><h1>Editorial desk</h1><p>Manage stories, drafts, and published posts from one place.</p></div>
           <div className="admin-top-actions">
             <Link href="/admin.html" className="button button-quiet">Bookings &amp; site tools ↗</Link>
             <Link href="/blog" className="button button-quiet">View journal ↗</Link>
@@ -37,11 +37,13 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
           </div>
         </div>
         {notice && notices[notice] && <p className={notice.endsWith("error") || notice === "missing" ? "notice notice-error" : "notice"} role="status">{notices[notice]}</p>}
-        <div className="admin-stats">
-          <div><span>ALL POSTS</span><strong>{posts.length}</strong></div>
-          <div><span>PUBLISHED</span><strong>{published}</strong></div>
-          <div><span>IN DRAFT</span><strong>{posts.length - published}</strong></div>
-          <Link className="button button-dark" href="/admin/posts/new">＋ &nbsp; Write a post</Link>
+        <div className="admin-overview">
+          <div className="admin-stats">
+            <div><span>ALL POSTS</span><strong>{posts.length}</strong></div>
+            <div><span>PUBLISHED</span><strong>{published}</strong></div>
+            <div><span>IN DRAFT</span><strong>{posts.length - published}</strong></div>
+          </div>
+          <Link className="button button-dark admin-create" href="/admin/posts/new">Write a post <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="admin-list-heading"><div><span className="eyebrow">YOUR WORKING FILES</span><h2>Stories &amp; notes</h2></div><span>{posts.length} TOTAL</span></div>
         {posts.length ? (

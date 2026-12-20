@@ -27,6 +27,7 @@ $sessionSecret = [Convert]::ToBase64String($sessionBytes)
 $envText = Get-Content .env -Raw
 $envText = $envText -replace '(?m)^POSTGRES_PASSWORD=.*$', "POSTGRES_PASSWORD=$dbPassword"
 $envText = $envText -replace '(?m)^DATABASE_URL=.*$', "DATABASE_URL=postgresql://tutorjones:$dbPassword@localhost:5433/tutorjones_blog?schema=public"
+$envText = $envText -replace '(?m)^DATABASE_URL_UNPOOLED=.*$', "DATABASE_URL_UNPOOLED=postgresql://tutorjones:$dbPassword@localhost:5433/tutorjones_blog?schema=public"
 $envText = $envText -replace '(?m)^ADMIN_SESSION_SECRET=.*$', "ADMIN_SESSION_SECRET=$sessionSecret"
 Set-Content -Path .env -Value $envText -NoNewline -Encoding ASCII
 ```
@@ -37,7 +38,7 @@ Set a private administrator email in `.env`, then create a password hash. The he
 npm run hash-password
 ```
 
-Copy the printed bcrypt hash into `ADMIN_PASSWORD_HASH` in `.env`, escaping each `$` as `\$` (for example, the hash should begin `\$2b\$12\$...`). Next.js expands `$` in environment values unless escaped. Do not commit or share `.env`. `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`, and `DATABASE_URL` must be set before use.
+Copy the printed bcrypt hash into `ADMIN_PASSWORD_HASH` in `.env`, escaping each `$` as `\$` (for example, the hash should begin `\$2b\$12\$...`). Next.js expands `$` in environment values unless escaped. Do not commit or share `.env`. `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`, `DATABASE_URL`, and `DATABASE_URL_UNPOOLED` must be set before use.
 
 ## Start PostgreSQL
 
@@ -48,7 +49,7 @@ docker compose ps
 
 The database uses a named Docker volume and the random password in `.env`. To stop it without deleting data, run `docker compose down`. To intentionally remove the local database and its data, run `docker compose down -v`.
 
-For an existing PostgreSQL server, set `DATABASE_URL` in `.env` to its URL and skip Docker Compose. URL-encode any special characters in the database username or password.
+For an existing PostgreSQL server, set both `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env` to its URL and skip Docker Compose. With Neon, use the pooled URL for `DATABASE_URL` and its direct/unpooled URL for `DATABASE_URL_UNPOOLED`. URL-encode any special characters in the database username or password.
 
 ## Migrate, seed, and run
 
@@ -63,9 +64,9 @@ Open [http://localhost:3000/](http://localhost:3000/) for the main website, [htt
 
 The dashboard supports creating, editing, publishing, unpublishing, and deleting posts. Draft posts are available only in the authenticated dashboard and are excluded from public listing, search, article pages, and metadata. Article bodies accept Markdown; embedded raw HTML is not rendered. The editor toolbar inserts Markdown at the current selection and previews using the same raw-HTML-disabled renderer. Uploaded JPEG, PNG, GIF, and WebP files (up to 5 MiB) are stored as PostgreSQL byte data and inserted into the article as `/api/media/{id}` image links.
 
-The admin dashboard's **Bookings & site tools** link opens the legacy `admin.html` dashboard at `/admin.html`; its **Editorial Desk** link returns to the CMS without another sign-in. Signing in to the editorial desk also signs into the existing Firebase project, so both dashboards share one sign-in. The Firebase account must use the configured admin email and password and have the `admin: true` custom claim. Signing out of either dashboard clears both sessions.
+The admin dashboard's **Bookings & site tools** link opens the legacy `admin.html` dashboard at `/admin.html`; its **Editorial Desk** link opens the local CMS at `http://localhost:3000/admin` for development. Run `npm run dev` in `blog-cms` before using that link. The link exchanges the signed-in Firebase admin's token for a CMS session, so no second sign-in is needed. The Firebase account must use the configured admin email and password and have the `admin: true` custom claim. Signing out of either dashboard clears both sessions.
 
-To grant the Firebase claim, use a service-account key for project `versaexam-6543c` with Firebase Authentication Admin permissions. Keep the key outside source control. From the repository root in PowerShell, set its path and pass the same email configured as `ADMIN_EMAIL` in `blog-cms/.env`:
+To grant the Firebase claim, use a service-account key for Firebase project `tutorjones` with Firebase Authentication Admin permissions. Keep the key outside source control. From the repository root in PowerShell, set its path and pass the same email configured as `ADMIN_EMAIL` in `blog-cms/.env`:
 
 ```powershell
 $env:GOOGLE_APPLICATION_CREDENTIALS = (Resolve-Path ".\path\to\service-account.json").Path
@@ -78,16 +79,18 @@ The checked-in `20261107000000_add_media` migration adds the `Media` table. Appl
 
 ## Production deployment
 
-Deploy this as a server-rendered Next.js app; a static-only host cannot run the CMS, API routes, or admin actions. Provision a production PostgreSQL database with your hosting provider, then copy its PostgreSQL connection URI into the app's production environment as `DATABASE_URL`. Do not use the local Docker URL: `localhost` in a hosted app refers to the app container, not your development computer or database. Use the hostname and SSL options supplied by your database provider, and URL-encode special characters in the username or password.
+Deploy this as a server-rendered Next.js app; a static-only host cannot run the CMS, API routes, or admin actions. Provision a production PostgreSQL database with your hosting provider, then configure the pooled connection URI as `DATABASE_URL` and the direct/unpooled URI as `DATABASE_URL_UNPOOLED`. Do not use the local Docker URL: `localhost` in a hosted app refers to the app container, not your development computer or database. Use the hostname and SSL options supplied by your database provider, and URL-encode special characters in the username or password.
 
 Set these variables in the hosting provider's secret/environment-variable settings, not in source control or a committed `.env` file:
 
-- `DATABASE_URL` — the production database connection URI.
+- `DATABASE_URL` — the pooled production database connection URI used by the app.
+- `DATABASE_URL_UNPOOLED` — the direct production database connection URI used for Prisma migrations.
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `ADMIN_SESSION_SECRET` — production admin settings. Generate a new session secret and password hash; do not reuse development values.
+- `FIREBASE_SERVICE_ACCOUNT_JSON` — server-only service-account JSON used for Firebase token-revocation checks during single sign-on. Alternatively, configure Application Default Credentials with `GOOGLE_APPLICATION_CREDENTIALS`. Local development can verify signed Firebase ID tokens without these credentials; those CMS sessions expire with the Firebase ID token.
 
 Before deploying, make sure the configured Firebase project has email/password sign-in enabled, the admin account uses the configured email and password with the `admin: true` custom claim, and the production domain is authorized in Firebase Authentication. The Firebase client configuration is in `lib/firebase-auth-client.ts`.
 
-Run the database migration command as a deployment/release step with production `DATABASE_URL` available, then build and start the app using the host's Next.js deployment workflow:
+Run the database migration command as a deployment/release step with production `DATABASE_URL` and `DATABASE_URL_UNPOOLED` available, then build and start the app using the host's Next.js deployment workflow:
 
 ```powershell
 npm run db:deploy
@@ -119,7 +122,7 @@ npm run db:studio
 
 - No registration or hard-coded/default credentials are included.
 - The admin uses an eight-hour HMAC-signed, HttpOnly, SameSite=Lax cookie; it is Secure in production and scoped to `/`.
-- Admin sign-in checks both the server-configured bcrypt password and the Firebase Authentication account's `admin: true` custom claim. The Firebase web configuration is public client configuration; never put Firebase service-account credentials in client code.
+- Admin sign-in checks both the server-configured bcrypt password and the Firebase Authentication account's `admin: true` custom claim. The legacy dashboard can exchange a verified Firebase admin token for the same signed CMS session; the handoff checks the custom claim and configured `ADMIN_EMAIL`. In local development without Firebase Admin credentials, the CMS verifies the signed token and limits its session to the token's expiry; production also checks token revocation and requires Firebase Admin credentials. The Firebase web configuration is public client configuration; never put Firebase service-account credentials in client code.
 - Admin pages and each write action verify the signature, expiration, and configured email on the server. Next.js Server Actions enforce their request-origin checks.
 - Image upload is a same-origin authenticated POST, capped at 5 MiB per file, and validates both the raster MIME allowlist and file signature. Public media reads serve only stored raster bytes with explicit content length and `nosniff`; no upload CORS is enabled.
 - Login attempts for the configured account are counted in PostgreSQL and temporarily locked after eight consecutive failures.
@@ -128,8 +131,8 @@ npm run db:studio
 ## Troubleshooting
 
 - **Docker cannot start:** Start Docker Desktop, then retry `docker compose up -d db`.
-- **Docker port 5433 is occupied:** Change the left-hand port in `docker-compose.yml` and the port in `DATABASE_URL`. The container itself continues to listen on port 5432.
-- **Prisma cannot connect:** Check `docker compose ps`, `DATABASE_URL`, and `POSTGRES_PASSWORD` in `.env`; then retry `npx prisma migrate deploy`.
+- **Docker port 5433 is occupied:** Change the left-hand port in `docker-compose.yml` and the port in both database URLs. The container itself continues to listen on port 5432.
+- **Prisma cannot connect:** Check `docker compose ps`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and `POSTGRES_PASSWORD` in `.env`; then retry `npx prisma migrate deploy`.
 - **Login is unavailable:** Confirm `ADMIN_EMAIL`, the bcrypt `ADMIN_PASSWORD_HASH`, and an `ADMIN_SESSION_SECRET` of at least 32 characters. To clear a development lockout, remove its `LoginThrottle` row in Prisma Studio or wait 15 minutes.
 - **Empty journal:** Run `npm run db:seed` after the migration, or publish a post from the editorial desk.
 

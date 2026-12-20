@@ -34,9 +34,14 @@ export function verifyPasswordHashConfigured() {
   return hash;
 }
 
-export function createSessionToken(email: string) {
+export function createSessionToken(email: string, expiresAt?: number) {
+  const now = Math.floor(Date.now() / 1000);
+  const exp = Math.min(expiresAt ?? now + SESSION_SECONDS, now + SESSION_SECONDS);
+  if (!Number.isSafeInteger(exp) || exp <= now) {
+    throw new Error("Cannot create an expired admin session.");
+  }
   const payload = Buffer.from(
-    JSON.stringify({ email, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }),
+    JSON.stringify({ email, exp }),
   ).toString("base64url");
   return `${payload}.${signature(payload)}`;
 }
@@ -69,21 +74,33 @@ export function verifySessionToken(token: string | undefined, expectedEmail: str
 
 export async function isAdmin() {
   const store = await cookies();
-  return verifySessionToken(store.get(COOKIE_NAME)?.value, adminEmail());
+  const token = store.get(COOKIE_NAME)?.value;
+  if (!token) return false;
+
+  try {
+    return verifySessionToken(token, adminEmail());
+  } catch {
+    return false;
+  }
 }
 
 export async function requireAdmin() {
   if (!(await isAdmin())) redirect("/admin/login");
 }
 
-export async function setAdminSession(email: string) {
+export async function setAdminSession(email: string, expiresAt?: number) {
   const store = await cookies();
-  store.set(COOKIE_NAME, createSessionToken(email), {
+  const now = Math.floor(Date.now() / 1000);
+  const exp = Math.min(expiresAt ?? now + SESSION_SECONDS, now + SESSION_SECONDS);
+  if (!Number.isSafeInteger(exp) || exp <= now) {
+    throw new Error("Cannot create an expired admin session.");
+  }
+  store.set(COOKIE_NAME, createSessionToken(email, exp), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: SESSION_SECONDS,
+    maxAge: exp - now,
   });
 }
 
