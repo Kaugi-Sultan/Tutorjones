@@ -332,6 +332,7 @@ footer{background:var(--navy);color:rgba(255,255,255,0.7);padding:56px 0 28px}
 
 /* FLOATS */
 .float-wrap{position:fixed;bottom:24px;right:18px;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.float-wrap.float-wrap-left{left:18px;right:auto;align-items:flex-start}
 .float-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 22px rgba(0,0,0,0.18);cursor:pointer;transition:all .25s;border:none}
 .float-btn.wa{background:#25D366;color:#fff}
 .float-btn.wa:hover{transform:scale(1.1);box-shadow:0 10px 28px rgba(37,211,102,0.4)}
@@ -508,6 +509,7 @@ body[data-page="blogs"] .float-wrap{display:flex}
   section{padding:56px 0}
   .float-btn{width:50px;height:50px;font-size:20px}
   .float-wrap{bottom:calc(86px + env(safe-area-inset-bottom));right:14px}
+  .float-wrap.float-wrap-left{left:14px;right:auto}
   .float-wrap .float-item:nth-child(2){display:flex}
   .chat-widget{width:calc(100vw - 28px);right:14px;bottom:calc(148px + env(safe-area-inset-bottom))}
   .emoji-picker{max-width:220px}
@@ -2114,6 +2116,14 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     </a>
   </div>
 </div>
+<div class="float-wrap float-wrap-left">
+  <div class="float-item">
+    <button type="button" class="float-btn chat-btn" onclick="toggleChat()" aria-label="Open live chat">
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+    </button>
+    <div class="float-label">Live Chat</div>
+  </div>
+</div>
 
 <!-- 
      LIVE CHAT WIDGET
@@ -2239,6 +2249,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <p>Turn academic pressure into a clear study plan. Our tutors provide ethical exam preparation and nursing course support.</p>
     <div class="ep-btns">
       <button onclick="showPage('contact');closeExit()" class="btn btn-primary" style="justify-content:center;font-size:.98rem;padding:13px"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Book Assistance Now</button>
+      <button onclick="closeExit();toggleChat()" class="btn btn-primary" style="justify-content:center;font-size:.98rem;padding:13px"><i class="fa-solid fa-comments" aria-hidden="true"></i> Live Chat</button>
       <a href="https://wa.me/17187196887?text=Hello%2C%20I%20would%20like%20help%20preparing%20for%20an%20exam." class="btn btn-whatsapp" style="justify-content:center;font-size:.98rem;padding:13px" target="_blank" onclick="closeExit()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
       <button onclick="closeExit()" style="background:none;border:none;color:var(--muted);font-size:.82rem;cursor:pointer;padding:7px">No thanks, I'll figure it out myself</button>
     </div>
