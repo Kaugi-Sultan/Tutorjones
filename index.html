@@ -1673,19 +1673,26 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
           <div class="proof-timeline" aria-label="Three step process">
             <div class="proof-step">
               <div class="proof-step-num">1</div>
-              <strong>Submit</strong>
-              <small>Share your request</small>
+              <strong>Chat Us</strong>
+              <small>Hit the Live Chat Button</small>
             </div>
             <div class="proof-step">
               <div class="proof-step-num">2</div>
-              <strong>Get a quote</strong>
-              <small>Within 15 minutes</small>
+              <strong>Which Exam</strong>
+              <small>Tell Us Which Exam You're Taking</small>
             </div>
             <div class="proof-step">
               <div class="proof-step-num">3</div>
-              <strong>Start support</strong>
-              <small>Tutor assigned</small>
+              <strong>Proctor Bypass Test</strong>
+              <small>Do a Computer Test</small>
             </div>
+            <!-- added div -->
+             <div class="proof-step">
+              <div class="proof-step-num">4</div>
+              <strong>Finally</strong>
+              <small>Get it Done</small>
+            </div>
+             <!-- end of added div -->
           </div>
           <div class="proof-action">
             <button onclick="showPage('contact')" class="btn btn-primary" style="padding:12px">Get Started Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
@@ -1884,6 +1891,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
         <h3 style="font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:4px"><i class="fa-solid fa-comments" aria-hidden="true"></i> Share Your Experience</h3>
         <p style="font-size:.85rem;color:var(--gray);margin-bottom:18px">Worked with us before? Leave a review  it may be featured here after a quick check.</p>
         <div class="success-msg" id="feedbackSuccess"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Thank you! Your review has been submitted for approval.</div>
+        <div class="error-msg" id="feedbackError" role="alert">Your review could not be sent. Please try again.</div>
         <form style="display:flex;flex-direction:column;gap:13px" onsubmit="handleFeedbackSubmit(event)">
           <div class="form-row">
             <div class="form-group"><label>Your Name</label><input type="text" name="fb_name" placeholder="e.g. Sarah M." required></div>
@@ -2102,7 +2110,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     </div>
     <div class="footer-bottom">
       <p onclick="handleFooterClick()" style="cursor:default;user-select:none"> 2026 Tutorjones. All rights reserved.</p>
-      <p><i class="fa-solid fa-envelope" aria-hidden="true"></i>  &nbsp;|&nbsp; <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> +1 718 719 6887</p>
+      <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> support@tutorjones.com &nbsp;|&nbsp; <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> +1 718 719 6887</p>
     </div>
   </div>
 </footer>
@@ -2134,7 +2142,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <button class="chat-head-btn" id="chatBackBtn" onclick="showChatView('inbox')" style="display:none" title="Back to inbox" aria-label="Back to inbox"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
     <div class="chat-head-info">
       <h4 id="chatHeadTitle">TutorJones Support</h4>
-      <p id="chatStatusText"><i class="fa-solid fa-circle" aria-hidden="true"></i> WhatsApp: +1 718 719 6887</p>
+      <p id="chatStatusText"><i class="fa-solid fa-circle" aria-hidden="true"></i> Chat with Admin · live replies</p>
     </div>
     <div class="chat-head-actions">
       <button class="chat-head-btn" id="chatExpandBtn" onclick="toggleChatExpand()" title="Expand" aria-label="Expand chat"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>
@@ -2193,7 +2201,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <!-- Expanded header -->
     <div class="chat-head" style="padding:16px 20px">
       <button class="chat-head-btn" id="expBackBtn" onclick="showExpandedView('inbox')" style="display:none" title="Back to inbox" aria-label="Back to inbox"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-      <div class="chat-head-info"><h4 id="expHeadTitle">TutorJones Support</h4><p id="expStatusText"><i class="fa-solid fa-circle" aria-hidden="true"></i> WhatsApp: +1 718 719 6887</p></div>
+      <div class="chat-head-info"><h4 id="expHeadTitle">TutorJones Support</h4><p id="expStatusText"><i class="fa-solid fa-circle" aria-hidden="true"></i> Chat with Admin · live replies</p></div>
       <div class="chat-head-actions">
         <button class="chat-head-btn" id="expComposeBtn" onclick="showExpandedView('new')" title="New conversation" aria-label="Start a new conversation" style="display:none"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>
         <button class="chat-head-btn" onclick="closeChatExpand()" title="Close chat" aria-label="Close chat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
@@ -2246,7 +2254,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <button class="close-popup" onclick="closeExit()" aria-label="Close popup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     <div class="ep-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
     <h2>Wait! Before You Go...</h2>
-    <p>Turn academic pressure into a clear study plan. Our tutors provide ethical exam preparation and nursing course support.</p>
+    <p>Pass Your ATI, TEAS, HESI A2 and all Nursing Proctored Exams on the First Attempt with TutorJones</p>
     <div class="ep-btns">
       <button onclick="showPage('contact');closeExit()" class="btn btn-primary" style="justify-content:center;font-size:.98rem;padding:13px"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Book Assistance Now</button>
       <button onclick="closeExit();toggleChat()" class="btn btn-primary" style="justify-content:center;font-size:.98rem;padding:13px"><i class="fa-solid fa-comments" aria-hidden="true"></i> Live Chat</button>
@@ -2320,6 +2328,7 @@ if(CONFIG.emailjs_public_key !== 'YOUR_EMAILJS_PUBLIC_KEY'){
  */
 let firebaseReady = false;
 let db = null;
+let lastFirebaseWriteError = '';
 
 function isFirebaseConfigured(){
   return CONFIG.firebase.apiKey && CONFIG.firebase.apiKey !== 'YOUR_FIREBASE_API_KEY';
@@ -2386,42 +2395,95 @@ function resetRateLimit(action){
   try{ localStorage.removeItem(`ea_rl_${action}`); }catch(e){}
 }
 
-/* Save a booking  Firestore if available, always also to localStorage as a local cache */
+/* Save a booking through the same-origin PostgreSQL API and cache the result locally */
 async function saveBookingShared(order){
-  // Always cache locally too (instant UI + fallback)
   try{
-    const orders = JSON.parse(localStorage.getItem('ea_orders')||'[]');
-    orders.unshift(order);
-    localStorage.setItem('ea_orders', JSON.stringify(orders));
-    localStorage.setItem('ea_orders_updated', Date.now().toString());
-  }catch(e){}
-
-  if(firebaseReady){
-    try{
-      await db.collection('orders').doc(String(order.id)).set(order);
-      return true;
-    }catch(err){ console.warn('Firestore order save failed:', err); return false; }
+    const response=await fetch('/api/bookings',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      credentials:'same-origin',cache:'no-store',
+      body:JSON.stringify({
+        deviceId:order.deviceId,name:order.name,email:order.email,phone:order.phone,
+        country:order.country,service:order.service,platform:order.platform,course:order.course,
+        deadline:order.deadline,instructions:order.instructions,submittedAt:order.submittedAt,
+        files:order.files,source:order.source,linkedChatId:order.linkedChatId,
+      }),
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok){
+      lastFirebaseWriteError=`http-${response.status}`;
+      throw new Error(result.error||`Booking save failed (${response.status}).`);
+    }
+    const orders=JSON.parse(localStorage.getItem('ea_orders')||'[]');
+    orders.unshift(result.booking);
+    localStorage.setItem('ea_orders',JSON.stringify(orders));
+    localStorage.setItem('ea_orders_updated',String(Date.now()));
+    lastFirebaseWriteError='';
+    return true;
+  }catch(err){
+    lastFirebaseWriteError=err.code||err.message||'booking-api-failed';
+    console.error('Booking save failed:',err);
+    return false;
   }
-  return true; // local-only mode counts as "saved"
 }
 
 /* Save/update a chat session */
-async function saveChatShared(session){
-  try{
-    const saved = JSON.parse(localStorage.getItem('ea_chats')||'[]');
-    const idx = saved.findIndex(s=>s.id===session.id);
-    if(idx>=0) saved[idx]=session; else saved.unshift(session);
-    localStorage.setItem('ea_chats', JSON.stringify(saved));
-    localStorage.setItem('ea_chats_updated', Date.now().toString());
-  }catch(e){}
-
-  if(firebaseReady){
-    try{
-      await db.collection('chats').doc(String(session.id)).set(session);
-      return true;
-    }catch(err){ console.warn('Firestore chat save failed:', err); return false; }
+function chatTokenStorageKey(sessionId){ return `ea_chat_token_${sessionId}`; }
+function getChatApiToken(sessionId){
+  try{ return localStorage.getItem(chatTokenStorageKey(sessionId))||''; }
+  catch(e){ return ''; }
+}
+function saveChatApiToken(sessionId,token){
+  try{ localStorage.setItem(chatTokenStorageKey(sessionId),token); }
+  catch(e){ console.warn('Could not save chat access token:',e); }
+}
+function cacheChatApiSession(session){
+  const chats=JSON.parse(localStorage.getItem('ea_chats')||'[]');
+  const index=chats.findIndex(chat=>String(chat.id)===String(session.id));
+  if(index>=0) chats[index]=session;
+  else chats.unshift(session);
+  localStorage.setItem('ea_chats',JSON.stringify(chats));
+  localStorage.setItem('ea_chats_updated',String(Date.now()));
+}
+async function requestChatApi(path,options={}){
+  const headers={'Content-Type':'application/json',...(options.headers||{})};
+  if(options.token) headers.Authorization=`Bearer ${options.token}`;
+  const response=await fetch(`/api/chat${path}`,{
+    method:options.method||'GET',
+    headers,
+    credentials:'same-origin',
+    cache:'no-store',
+    ...(options.body?{body:JSON.stringify(options.body)}:{}),
+  });
+  let result={};
+  try{ result=await response.json(); }catch(e){}
+  if(!response.ok){
+    const error=new Error(result.error||`Chat request failed (${response.status}).`);
+    error.code=`http-${response.status}`;
+    throw error;
   }
-  return true;
+  return result;
+}
+
+async function saveChatShared(session){
+  const firstMessage=(session.studentReplies||[]).map(reply=>typeof reply==='string'?reply:reply.text).find(Boolean)
+    ||(session.messages||[]).find(message=>message.cls==='user')?.text
+    ||'I would like to start a conversation.';
+  try{
+    const result=await requestChatApi('',{method:'POST',body:{
+      name:session.name,contact:session.contact,service:session.service,detail:session.detail,
+      deadline:session.deadline,deviceId:session.deviceId,firstMessage,
+    }});
+    saveChatApiToken(result.chat.id,result.token);
+    _intakeChatSessionId=result.chat.id;
+    currentChatSessionId=result.chat.id;
+    activeThreadSessionId=result.chat.id;
+    cacheChatApiSession(result.chat);
+    return true;
+  }catch(err){
+    lastFirebaseWriteError=err.code||err.message||'chat-api-failed';
+    console.error('Chat session save failed:',err);
+    return false;
+  }
 }
 
 /* Save customer feedback / testimonial */
@@ -2436,10 +2498,16 @@ async function saveFeedbackShared(feedback){
   if(firebaseReady){
     try{
       await db.collection('feedback').doc(String(feedback.id)).set(feedback);
+      lastFirebaseWriteError='';
       return true;
-    }catch(err){ console.warn('Firestore feedback save failed:', err); return false; }
+    }catch(err){
+      lastFirebaseWriteError=err.code||'unknown';
+      console.error('Firestore feedback save failed:', err);
+      return false;
+    }
   }
-  return true;
+  lastFirebaseWriteError='firebase-unavailable';
+  return false;
 }
 
 /* Load approved feedback for display on the public testimonials section */
@@ -2463,15 +2531,20 @@ async function loadApprovedFeedback(){
   }catch(e){ return []; }
 }
 
-/* Live-listen for admin replies to a specific chat session (Firestore real-time) */
+/* Poll the server-backed chat session so new admin replies appear without Firebase. */
 function listenForAdminReply(sessionId, callback){
-  if(firebaseReady){
-    return db.collection('chats').doc(String(sessionId))
-      .onSnapshot(doc=>{
-        if(doc.exists) callback(doc.data());
-      });
-  }
-  return null; // localStorage 'storage' event handles same-browser fallback elsewhere
+  let active=true;
+  const refresh=async()=>{
+    try{
+      const result=await requestChatApi(`/${encodeURIComponent(sessionId)}`,{token:getChatApiToken(sessionId)});
+      if(!active)return;
+      cacheChatApiSession(result.chat);
+      callback(result.chat);
+    }catch(err){ console.warn('Chat refresh failed:',err); }
+  };
+  void refresh();
+  const timer=setInterval(refresh,4000);
+  return ()=>{ active=false; clearInterval(timer); };
 }
 
 /* 
@@ -3112,6 +3185,8 @@ async function handleBookingSubmit(e){
     prefillBookingForm(); // re-fill remembered details after reset
     setTimeout(()=>successEl.classList.remove('show'),10000);
   } else {
+    resetRateLimit('booking');
+    errorEl.textContent = `We could not send your request to our team (${lastFirebaseWriteError||'sync failed'}). Your details are still in this form. Please try again or contact us on WhatsApp at +1 718 719 6887.`;
     errorEl.classList.add('show');
     setTimeout(()=>errorEl.classList.remove('show'),8000);
   }
@@ -3148,6 +3223,9 @@ async function handleFeedbackSubmit(e){
   e.preventDefault();
   const btn = e.target.querySelector('button[type="submit"]');
   const successEl = document.getElementById('feedbackSuccess');
+  const errorEl = document.getElementById('feedbackError');
+  successEl.classList.remove('show');
+  errorEl.classList.remove('show');
 
   //  Rate limit: max 3 reviews per day per device 
   const rl = checkRateLimit('feedback');
@@ -3170,9 +3248,15 @@ async function handleFeedbackSubmit(e){
     createdAt: Date.now(),
   };
 
-  await saveFeedbackShared(feedback);
+  const saved = await saveFeedbackShared(feedback);
 
   btn.disabled = false; btn.innerHTML = 'Submit Review ';
+  if(!saved){
+    resetRateLimit('feedback');
+    errorEl.textContent=`Your review could not be sent (${lastFirebaseWriteError||'sync failed'}). It has not been submitted. Please try again.`;
+    errorEl.classList.add('show');
+    return;
+  }
   successEl.classList.add('show');
   e.target.reset();
   pickedRating = 5; paintStars(5);
@@ -3230,12 +3314,19 @@ let activeThreadSessionId=null;
 /*  SERVICE RESOLVER  */
 function resolveService(raw){
   const s=(raw||'').trim().toLowerCase();
-  if(s==='1'||s.includes('exam'))return'Exam Preparation';
-  if(s==='2'||s.includes('class'))return'Nursing Course Tutoring';
-  if(s==='3'||s.includes('assign')||s.includes('essay'))return'Assignment Coaching';
-  if(s==='4'||s.includes('study')||s.includes('skill'))return'Study Skills Tutoring';
-  if(s==='5'||s.includes('other'))return'Other';
+  const selection=(s.match(/^([1-5])(?:[.)]|\s|$)/)||[])[1];
+  if(selection==='1'||s.includes('proctor')||s.includes('remote exam'))return'Proctor Bypass & Remote Exam Taking';
+  if(selection==='2'||s.includes('real exam')||s.includes('study material'))return'Real Exam Questions & Study Materials';
+  if(selection==='3'||s.includes('nursing')||s.includes('coursework'))return'Nursing School Coursework';
+  if(selection==='4'||s.includes('assign')||s.includes('essay'))return'Assignment Help';
+  if(selection==='5'||s.includes('full term'))return'Full Term Support';
   return raw;
+}
+
+const CHAT_SERVICE_MENU = '1. Proctor Bypass & Remote Exam Taking\n2. Real Exam Questions & Study Materials\n3. Nursing School Coursework\n4. Assignment Help\n5. Full Term Support';
+function chatServicePrompt(name=''){
+  const greeting=name?`Nice to meet you, ${name}! `:'';
+  return `${greeting}What do you need help with today?\n\n${CHAT_SERVICE_MENU}\n\nThese are just suggestions. You can describe any other kind of help in your own words.`;
 }
 
 /*  BOT FLOW  */
@@ -3247,15 +3338,16 @@ function resolveService(raw){
    to send a code). sendNewChatMsg handles this special state.
  */
 const BOT_FLOW=[
-  {msg:"Hello  Welcome to Tutorjones! I'm here to help. What's your name?", collect:'name'},
-  {msg:"", collect:'service', dynamic: d=>`Nice to meet you, ${d.name}!  What do you need help with today?\n\n1 Exam Preparation\n2 Nursing Course Tutoring\n3 Assignment Coaching\n4 Study Skills Tutoring\n5 Other\n\nJust type the number or the service name.`},
+  {msg:"Hello  Welcome to Tutorjones! I'm here to help. What name or nickname should we use? You can type skip to continue without sharing one.", collect:'name'},
+  {msg:"", collect:'service', dynamic: d=>chatServicePrompt(d.name)},
   {msg:"", collect:'detail', dynamic: d=>{
     d.service = resolveService(d.service);
     const s=d.service.toLowerCase();
-    if(s.includes('exam'))return"Got it  exam preparation! Which exam or subject are you preparing for?\n(e.g. ATI TEAS, HESI A2, NCLEX, GED, or nursing coursework)";
-    if(s.includes('class')||s.includes('course'))return"Nursing course tutoring  great! Which subject or course topic do you need to review?";
-    if(s.includes('study'))return"Study skills tutoring  sure! Which skill or subject would you like to strengthen?\n(e.g. time management, revision planning, reading, math, or science)";
-    if(s.includes('assign')||s.includes('essay'))return"Assignment coaching  sure! What subject is it for, and what type of guidance do you need?\n(e.g. outlining, research planning, revision, or feedback)";
+    if(s.includes('proctor')||s.includes('remote exam'))return"Which exam and exam date do you need help with?";
+    if(s.includes('real exam')||s.includes('study material'))return"Which exam or subject should the questions and study materials cover?";
+    if(s.includes('nursing'))return"Which nursing course or topic do you need help with?";
+    if(s.includes('assign'))return"What subject is the assignment for, and what kind of help do you need?";
+    if(s.includes('full term'))return"Which courses and term dates should we know about?";
     return"Could you tell me a bit more about what you need? (e.g. exam, subject, or type of support)";
   }},
   {msg:"", collect:'deadline', dynamic: _=>"What is the deadline for this? Please include the date and time (and your timezone if possible)."},
@@ -3469,9 +3561,20 @@ function showExpandedView(view){
 }
 
 function loadExpandedThread(sessionId){
+  activeThreadSessionId=sessionId;
+  currentChatSessionId=sessionId;
   showExpandedView('thread');
   const label = document.getElementById('expThreadLabel');
+  markSessionRead(sessionId);
   loadAndRenderThread(sessionId, 'expChatBody', label);
+  if(window._activeThreadUnsub){ try{window._activeThreadUnsub();}catch(e){} }
+  window._activeThreadUnsub=listenForAdminReply(sessionId, updated=>{
+    renderThreadMessages(updated,'expChatBody');
+    if(chatOpen && activeChatView==='thread' && activeThreadSessionId===sessionId){
+      renderThreadMessages(updated,'chatBody');
+    }
+    markSessionRead(sessionId);
+  });
 }
 
 async function sendExpandedMsg(){
@@ -3481,7 +3584,13 @@ async function sendExpandedMsg(){
   inp.value='';
   const body = document.getElementById('expChatBody');
   addChatMsgToBody(body, text, 'user', {});
-  await persistStudentReply(text);
+  try{
+    await persistStudentReply(text);
+  }catch(err){
+    console.warn('Student chat reply failed:',err);
+    alert(`Your message could not be sent (${lastFirebaseWriteError||'sync failed'}). Please try again.`);
+    await loadAndRenderThread(currentChatSessionId, 'expChatBody', document.getElementById('expThreadLabel'));
+  }
 }
 
 /* Close expanded overlay on backdrop click */
@@ -3590,36 +3699,52 @@ function openChatThread(sessionId){
   loadAndRenderThread(sessionId, 'chatBody', label);
   // Mark as client-read
   markSessionRead(sessionId);
-  // Set up live listener
-  if(firebaseReady){
-    if(window._activeThreadUnsub){ try{window._activeThreadUnsub();}catch(e){} }
-    window._activeThreadUnsub = listenForAdminReply(sessionId, (updated)=>{
-      renderThreadMessages(updated, 'chatBody');
-      if(chatExpanded && currentExpandedView==='thread' && activeThreadSessionId===sessionId){
-        renderThreadMessages(updated, 'expChatBody');
-      }
-      markSessionRead(sessionId);
-    });
-  }
+  if(window._activeThreadUnsub){ try{window._activeThreadUnsub();}catch(e){} }
+  window._activeThreadUnsub = listenForAdminReply(sessionId, (updated)=>{
+    renderThreadMessages(updated, 'chatBody');
+    if(chatExpanded && currentExpandedView==='thread' && activeThreadSessionId===sessionId){
+      renderThreadMessages(updated, 'expChatBody');
+    }
+    markSessionRead(sessionId);
+  });
 }
 
 function markSessionRead(sessionId){
   try{
     const all=JSON.parse(localStorage.getItem('ea_chats')||'[]');
     const s=all.find(x=>String(x.id)===String(sessionId));
-    if(s){ s.clientRead=true; localStorage.setItem('ea_chats',JSON.stringify(all)); }
+    if(s && !s.clientRead){
+      s.clientRead=true;
+      localStorage.setItem('ea_chats',JSON.stringify(all));
+      requestChatApi(`/${encodeURIComponent(sessionId)}`,{
+        method:'PATCH',token:getChatApiToken(sessionId),body:{clientRead:true},
+      }).then(result=>cacheChatApiSession(result.chat))
+        .catch(err=>console.warn('Could not update chat read status:',err));
+    }
   }catch(e){}
 }
 
 async function loadAndRenderThread(sessionId, bodyId, labelEl){
   let session=null;
-  if(firebaseReady){
-    try{ const d=await db.collection('chats').doc(String(sessionId)).get(); if(d.exists)session=d.data(); }catch(e){}
+  if(getChatApiToken(sessionId)){
+    try{
+      const result=await requestChatApi(`/${encodeURIComponent(sessionId)}`,{token:getChatApiToken(sessionId)});
+      session=result.chat;
+      cacheChatApiSession(session);
+    }catch(err){ console.warn('Could not load chat from the server:',err); }
   }
   if(!session){
     try{ const a=JSON.parse(localStorage.getItem('ea_chats')||'[]'); session=a.find(s=>String(s.id)===String(sessionId)); }catch(e){}
   }
   if(!session) return;
+  try{
+    const chats=JSON.parse(localStorage.getItem('ea_chats')||'[]');
+    const index=chats.findIndex(chat=>String(chat.id)===String(sessionId));
+    const cachedSession={...session,id:String(session.id||sessionId)};
+    if(index>=0) chats[index]=cachedSession;
+    else chats.unshift(cachedSession);
+    localStorage.setItem('ea_chats',JSON.stringify(chats));
+  }catch(err){ console.warn('Could not cache the loaded chat session:',err); }
   if(labelEl) labelEl.textContent = session.service || 'Conversation';
   renderThreadMessages(session, bodyId);
 }
@@ -3719,23 +3844,45 @@ function showTyping(cb,delay=1000){
  */
 async function persistStudentReply(text){
   if(!currentChatSessionId) return;
-  try{
-    const all=JSON.parse(localStorage.getItem('ea_chats')||'[]');
-    const sess=all.find(s=>String(s.id)===String(currentChatSessionId));
-    if(sess){
-      if(!sess.studentReplies) sess.studentReplies=[];
-      const reply={text,ts:Date.now()};
-      sess.studentReplies.push(reply);
-      sess.unread=true;
-      localStorage.setItem('ea_chats',JSON.stringify(all));
-      localStorage.setItem('ea_chats_updated',Date.now().toString());
-      if(firebaseReady){
-        try{ await db.collection('chats').doc(String(currentChatSessionId)).set(sess); }
-        catch(e){ console.warn('Reply save failed:',e); }
-      }
-    }
-  }catch(e){}
+  const sessionId=currentChatSessionId;
+  const result=await requestChatApi(`/${encodeURIComponent(sessionId)}/messages`,{
+    method:'POST',token:getChatApiToken(sessionId),body:{text},
+  });
+  lastFirebaseWriteError='';
+  cacheChatApiSession(result.chat);
 }
+
+ async function createIntakeChatSession(firstMessage){
+   const now=Date.now();
+   const profile=getClientProfile();
+   const session={
+     id:String(now),
+     deviceId:MY_DEVICE_ID,
+     name:newChatData.name || (profile&&profile.name) || 'Student',
+     contact:newChatData.contact || (profile&&profile.phone) || 'N/A',
+     service:'Live Chat',
+     detail:'Conversation in progress',
+     deadline:'N/A',
+     messages:[],
+     time:new Date(now).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+     unread:true,
+     status:'new',
+     clientRead:false,
+     adminReplies:[],
+     studentReplies:[{text:firstMessage,ts:now}],
+     createdAt:now,
+   };
+   const result=await requestChatApi('',{method:'POST',body:{
+     name:session.name,contact:session.contact,service:session.service,detail:session.detail,
+     deadline:session.deadline,deviceId:session.deviceId,firstMessage,
+   }});
+   _intakeChatSessionId=result.chat.id;
+   currentChatSessionId=result.chat.id;
+   activeThreadSessionId=result.chat.id;
+   saveChatApiToken(result.chat.id,result.token);
+   cacheChatApiSession(result.chat);
+   localStorage.setItem('ea_my_session_id',result.chat.id);
+ }
 
 /* 
    NEW CHAT VIEW  fresh bot flow
@@ -3744,10 +3891,13 @@ let newChatStep=0;
 let newChatData={};
 let newChatEnded=false;
 let _newChatContext='widget'; // 'widget' or 'expanded'
+let _intakeChatSessionId=null;
+let _chatIntakeHandedOff=false;
 
 function initNewChat(expanded=false){
   _newChatContext = expanded ? 'expanded' : 'widget';
   newChatStep=0; newChatData={}; newChatEnded=false; _botLocked=false;
+  _intakeChatSessionId=null; _chatIntakeHandedOff=false; currentChatSessionId=null;
   _verifyState=null; _pendingCode=null; _codeExpiresAt=null; _verifyAttempts=0;
   if(_verifySessionUnsub){ try{_verifySessionUnsub();}catch(e){} _verifySessionUnsub=null; }
 
@@ -3772,7 +3922,7 @@ function initNewChat(expanded=false){
       _verifyState = 'verified';
       newChatStep = 1; // skip name step, go to service
       botReply(body, input,
-        `Welcome back, ${profile.name}! \n Client ID: ${profile.clientId}\n\nWhat do you need help with today?\n\n1 Exam Preparation\n2 Nursing Course Tutoring\n3 Assignment Coaching\n4 Study Skills Tutoring\n5 Other`,
+        `Welcome back, ${profile.name}!\nClient ID: ${profile.clientId}\n\n${chatServicePrompt()}`,
         600);
       return;
     }
@@ -3791,7 +3941,15 @@ function showTypingInBody(body,cb,delay=1000){
   t.className='chat-typing';
   t.innerHTML='<span></span><span></span><span></span>';
   body.appendChild(t); body.scrollTop=body.scrollHeight;
-  setTimeout(()=>{t.remove();cb();},delay);
+  const view=body.parentElement;
+  const input=view&&view.querySelector('.chat-foot input[type="text"]');
+  const sendButton=view&&view.querySelector('.chat-foot .chat-send');
+  if(sendButton) sendButton.disabled=true;
+  setTimeout(async()=>{
+    t.remove();
+    try{ await cb(); }
+    finally{ if(sendButton) sendButton.disabled=!!(input&&input.disabled); }
+  },delay);
 }
 
 /* 
@@ -3799,6 +3957,26 @@ function showTypingInBody(body,cb,delay=1000){
  */
 
 let _botLocked = false;
+let _chatSendInFlight = false;
+
+function setNewChatSendBusy(input,busy){
+  const foot=input&&input.closest('.chat-foot');
+  const button=foot&&foot.querySelector('.chat-send');
+  if(!button) return;
+  if(busy){
+    if(!button.dataset.idleContent) button.dataset.idleContent=button.innerHTML;
+    button.disabled=true;
+    button.setAttribute('aria-busy','true');
+    button.innerHTML='<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
+    return;
+  }
+  if(button.dataset.idleContent){
+    button.innerHTML=button.dataset.idleContent;
+    delete button.dataset.idleContent;
+  }
+  button.removeAttribute('aria-busy');
+  button.disabled=!!(input&&input.disabled);
+}
 
 function getNewChatElements(){
   const expVisible = document.getElementById('expViewNew') &&
@@ -3812,7 +3990,7 @@ function getNewChatElements(){
 function botReply(body, input, message, delay){
   _botLocked = true;
   if(input) input.disabled = true;
-  showTypingInBody(body, ()=>{
+  showTypingInBody(body, async ()=>{
     addChatMsgToBody(body, message, 'bot');
     _botLocked = false;
     if(input){ input.disabled = false; input.focus(); }
@@ -3820,11 +3998,33 @@ function botReply(body, input, message, delay){
 }
 
 async function sendNewChatMsg(){
-  if(newChatEnded || _botLocked) return;
+  if(newChatEnded || _botLocked || _chatSendInFlight) return;
   const { body, input } = getNewChatElements();
   if(!body || !input) return;
   const text = input.value.trim();
   if(!text) return;
+  _chatSendInFlight=true;
+  input.disabled=true;
+  setNewChatSendBusy(input,true);
+  try{
+    if(!_intakeChatSessionId) await createIntakeChatSession(text);
+    else await persistStudentReply(text);
+  }catch(err){
+    _chatSendInFlight=false;
+    input.disabled=_chatIntakeHandedOff||newChatEnded;
+    setNewChatSendBusy(input,false);
+    lastFirebaseWriteError=err.code||err.message||'chat-api-failed';
+    console.error('Could not send intake chat message:',err);
+    alert(`Your message could not be sent (${lastFirebaseWriteError||'sync failed'}). Please try again.`);
+    return;
+  }
+  _chatSendInFlight=false;
+  if(_chatIntakeHandedOff){
+    setNewChatSendBusy(input,false);
+    return;
+  }
+  input.disabled=false;
+  setNewChatSendBusy(input,false);
 
   /*  VERIFICATION MODE: student is typing their code  */
   if(_verifyState === 'waiting_code'){
@@ -3939,7 +4139,7 @@ async function sendNewChatMsg(){
         _verifyState = 'verified';
         newChatStep = 1; // go to service question
         addChatMsgToBody(body,
-          `Welcome back, ${client.name}! \n Client ID: ${client.clientId}\n\nYour profile has been restored on this device. What do you need help with today?\n\n1 Exam Preparation\n2 Nursing Course Tutoring\n3 Assignment Coaching\n4 Study Skills Tutoring\n5 Other`,
+          `Welcome back, ${client.name}!\nClient ID: ${client.clientId}\n\n${chatServicePrompt()}`,
           'bot');
         _botLocked = false; input.disabled = false;
       } else {
@@ -3981,7 +4181,7 @@ async function sendNewChatMsg(){
         newChatData.clientId = client.clientId;
         newChatData.contact  = client.phone;
         _verifyState = 'verified';
-        addChatMsgToBody(body, `Welcome back, ${client.name}! \n\nYour Client ID: ${client.clientId}\n\nWhat do you need help with today?\n\n1 Exam Preparation\n2 Nursing Course Tutoring\n3 Assignment Coaching\n4 Study Skills Tutoring\n5 Other`, 'bot');
+        addChatMsgToBody(body, `Welcome back, ${client.name}!\n\nYour Client ID: ${client.clientId}\n\n${chatServicePrompt()}`, 'bot');
         // Now resume from service step
         newChatStep = 1; // jump to service
         _botLocked = false; input.disabled = false;
@@ -4026,14 +4226,7 @@ async function sendNewChatMsg(){
 
   // Name validation
   if(step.collect === 'name'){
-    const cleaned = extractName(text);
-    if(!looksLikeAName(cleaned)){
-      botReply(body, input,
-        "That doesn't look like a name  could you share your first name so our team knows who they're speaking with? ",
-        900);
-      return;
-    }
-    newChatData.name = cleaned;
+    newChatData.name = getChatDisplayName(text);
     newChatStep++;
     const next = BOT_FLOW[newChatStep];
     botReply(body, input, next.dynamic ? next.dynamic(newChatData) : next.msg, 1000);
@@ -4146,7 +4339,7 @@ function finishBotFlow(body, input){
   const summary = WRAP_UP_MSG(newChatData);
   _botLocked = true;
   if(input) input.disabled = true;
-  showTypingInBody(body, ()=>{
+  showTypingInBody(body, async ()=>{
     addChatMsgToBody(body, summary, 'bot');
     _botLocked = false;
     const msgs = [];
@@ -4157,7 +4350,7 @@ function finishBotFlow(body, input){
       const cls = bubble.className.replace('chat-msg ','').trim();
       msgs.push({ cls, text: bubble.textContent||'', ts: timeEl ? parseInt(timeEl.dataset.ts)||Date.now() : Date.now() });
     });
-    storeChatSession(newChatData, msgs);
+    await storeChatSession(newChatData, msgs);
   }, 1400);
 }
 
@@ -4178,11 +4371,6 @@ function initChat(){
   showChatView('inbox');
 }
 
-
-/* Reject obvious non-names (greetings, single chars, numbers, junk) so the bot doesn't store "hi" or "idk" as a name */
-const NON_NAME_WORDS = ['hi','hello','hey','yo','sup','test','testing','idk',"i don't know",'none','n/a','na','no','nope','yes','ok','okay','fine','good','nice','cool','lol','lmao','help','please','thanks','thank you','asap','urgent','exam','class','assignment','homework','student','anonymous','unknown','hope','great','well','sorry','not','sure','what','who','why','how','when','where'];
-
-const SENTENCE_WORDS = ['you','are','is','am','was','were','be','been','have','has','had','do','does','did','will','would','can','could','should','may','might','shall','the','a','an','and','or','but','so','very','really','just','also','too','not','want','need','know','me','my','your'];
 
 /* Strip common intro phrases: "I am James", "my name is James", "it's James", "call me James"  "James" */
 function extractName(raw){
@@ -4217,23 +4405,10 @@ function extractName(raw){
   return text;
 }
 
-function looksLikeAName(raw){
-  const text = raw.trim();
-  if(text.length < 2) return false;
-  if(/^\d+$/.test(text)) return false;
-  if(/^[^a-zA-Z\s'-]+$/.test(text)) return false;
-  const lower = text.toLowerCase();
-  const words = lower.split(/\s+/);
-  // Single word: check against non-name list
-  if(words.length === 1 && NON_NAME_WORDS.includes(lower)) return false;
-  // Multi-word: check for sentence structure words
-  if(words.length > 2){
-    const hasSentenceWord = words.some(w => SENTENCE_WORDS.includes(w));
-    if(hasSentenceWord) return false;
-  }
-  // More than 4 words is never a name
-  if(words.length > 4) return false;
-  return true;
+function getChatDisplayName(raw){
+  const choice=raw.trim().toLowerCase();
+  if(['skip','prefer not to say','rather not','continue without a name'].includes(choice)) return 'Student';
+  return extractName(raw).slice(0,120)||'Student';
 }
 
 /* sendChatMsg  handles REPLIES in the thread view (not the initial bot flow, which is sendNewChatMsg) */
@@ -4244,7 +4419,13 @@ async function sendChatMsg(){
   if(text.toLowerCase()==='/admin'){input.value='';window.open('/admin/login','_blank');return;}
   addChatMsg(text,'user');
   input.value='';
-  await persistStudentReply(text);
+  try{
+    await persistStudentReply(text);
+  }catch(err){
+    console.warn('Student chat reply failed:',err);
+    alert(`Your message could not be sent (${lastFirebaseWriteError||'sync failed'}). Please try again.`);
+    await loadAndRenderThread(currentChatSessionId, 'chatBody', document.getElementById('chatThreadLabel'));
+  }
 }
 
 function endChat(){
@@ -4262,7 +4443,62 @@ let chatSessions=[];  // [{id, name, contact, service, detail, deadline, message
 let activeSessionId=null;
 let adminLoggedIn=false;
 
-function storeChatSession(data, passedMsgs){
+async function saveCompletedChatSession(session, messages){
+  if(!_intakeChatSessionId){
+    const saved=await saveChatShared(session);
+    if(!saved) return false;
+  }
+  let all=[];
+  try{ all=JSON.parse(localStorage.getItem('ea_chats')||'[]'); }
+  catch(err){ console.warn('Could not read the local chat cache:',err); }
+  const index=all.findIndex(item=>String(item.id)===String(_intakeChatSessionId));
+  const existing=index>=0?all[index]:null;
+  const completedMessages=messages.filter(message=>message.cls!=='user'&&message.cls!=='admin');
+  const updates={
+    id:_intakeChatSessionId,
+    deviceId:session.deviceId,
+    name:session.name,
+    contact:session.contact,
+    service:session.service,
+    detail:session.detail,
+    deadline:session.deadline,
+    messages:completedMessages,
+    time:session.time,
+    status:session.status,
+    createdAt:(existing&&existing.createdAt)||session.createdAt,
+  };
+  const merged={
+    ...(existing||{}),
+    ...updates,
+    adminReplies:(existing&&existing.adminReplies)||session.adminReplies||[],
+    studentReplies:(existing&&existing.studentReplies)||session.studentReplies||[],
+    unread:existing?existing.unread:session.unread,
+    clientRead:existing?existing.clientRead:session.clientRead,
+  };
+  if(index>=0) all[index]=merged; else all.unshift(merged);
+  localStorage.setItem('ea_chats',JSON.stringify(all));
+  localStorage.setItem('ea_chats_updated',String(Date.now()));
+  try{
+    const result=await requestChatApi(`/${encodeURIComponent(_intakeChatSessionId)}`,{
+      method:'PATCH',token:getChatApiToken(_intakeChatSessionId),body:{
+        name:updates.name,contact:updates.contact,service:updates.service,detail:updates.detail,
+        deadline:updates.deadline,status:updates.status,
+        botMessages:completedMessages.filter(message=>message.text).map(message=>({
+          text:message.text,ts:message.ts||Date.now(),
+        })),
+      },
+    });
+    cacheChatApiSession(result.chat);
+    lastFirebaseWriteError='';
+    return true;
+  }catch(err){
+    lastFirebaseWriteError=err.code||err.message||'chat-api-failed';
+    console.error('Could not update the intake chat session:',err);
+    return false;
+  }
+}
+
+async function storeChatSession(data, passedMsgs){
   //  Rate limit: max 5 new chat sessions per hour per device 
   const rl = checkRateLimit('chat');
   if(!rl.allowed){
@@ -4273,8 +4509,12 @@ function storeChatSession(data, passedMsgs){
     return;
   }
 
-  const sessionId = String(Date.now());
+  const sessionId = _intakeChatSessionId || String(Date.now());
   const msgs = passedMsgs || collectChatMessages();
+  let localChats=[];
+  try{ localChats=JSON.parse(localStorage.getItem('ea_chats')||'[]'); }
+  catch(err){ console.warn('Could not read the local chat cache:',err); }
+  const existingChat=localChats.find(item=>String(item.id)===String(sessionId));
   const sessionData = {
     id:       sessionId,
     deviceId: MY_DEVICE_ID,
@@ -4283,25 +4523,31 @@ function storeChatSession(data, passedMsgs){
     service:  data.service  || resolveService(data.service||'') || 'N/A',
     detail:   data.detail   || 'N/A',
     deadline: data.deadline || 'N/A',
-    messages: msgs,
+    messages: _intakeChatSessionId ? msgs.filter(message=>message.cls!=='user'&&message.cls!=='admin') : msgs,
     time:     new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
     unread:   true,
     status:   'new',
     clientRead: false,
-    adminReplies: [],
-    studentReplies: [],
-    createdAt: Date.now(),
+    adminReplies: (existingChat&&existingChat.adminReplies)||[],
+    studentReplies: (existingChat&&existingChat.studentReplies)||[],
+    createdAt: (existingChat&&existingChat.createdAt)||Date.now(),
   };
   chatSessions.unshift(sessionData);
 
-  saveChatShared(sessionData);
+  const sessionSaved=await saveCompletedChatSession(sessionData,msgs);
+  const sessionSaveError=lastFirebaseWriteError;
   try{ localStorage.setItem('ea_my_session_id', sessionId); }catch(e){}
 
   // Switch to the thread view for this session so the student can follow replies
   activeThreadSessionId = sessionId;
   currentChatSessionId = sessionId;
-  showChatView('thread');
-  renderThreadMessages(sessionData);
+  if(_newChatContext==='expanded' && chatExpanded){
+    showExpandedView('thread');
+    renderThreadMessages(sessionData,'expChatBody');
+  }else{
+    showChatView('thread');
+    renderThreadMessages(sessionData);
+  }
 
   //  Also create a matching order/booking record so chat-originated requests show in Bookings tab 
   const contactStr = data.contact || '';
@@ -4325,50 +4571,22 @@ function storeChatSession(data, passedMsgs){
     status: 'new',
     createdAt: Date.now(),
   };
-  saveBookingShared(chatOrder);
+  await saveBookingShared(chatOrder);
+
+  if(!sessionSaved){
+    const visibleBody=_newChatContext==='expanded'&&chatExpanded
+      ? document.getElementById('expChatBody')
+      : document.getElementById('chatBody');
+    addChatMsgToBody(visibleBody,`We could not connect this conversation to our team (${sessionSaveError||'sync failed'}), so they cannot see it yet. Please try again or contact us on WhatsApp at +1 718 719 6887.`,'bot');
+  }
 
   // Track this session ID for admin reply mode
   currentChatSessionId = sessionId;
 
-  // Live-listen for admin replies on this session (Firebase real-time, works across devices)
-  let _lastKnownReplyCount = 0; // track how many replies we've already rendered
-  if(firebaseReady){
-    listenForAdminReply(sessionId, (updatedSession)=>{
-      const replies = updatedSession.adminReplies || [];
-      if(replies.length > _lastKnownReplyCount){
-        const newReplies = replies.slice(_lastKnownReplyCount);
-        _lastKnownReplyCount = replies.length;
-        // Open widget if closed  admin replied, student should see it
-        if(!chatOpen) toggleChat();
-        newReplies.forEach(r=>{
-          const text = typeof r === 'string' ? r : r.text;
-          const ts   = typeof r === 'string' ? Date.now() : (r.ts || Date.now());
-          addChatMsg(text, 'admin', { ts, time: new Date(ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
-        });
-        // Re-enable the input so student can reply
-        chatEnded = false;
-        adminReplyMode = true;
-        const banner = document.getElementById('chatEndBanner');
-        const foot   = document.getElementById('chatFoot');
-        const inp    = document.getElementById('chatInput');
-        const sendB  = document.getElementById('chatSendBtn');
-        if(banner) banner.style.display = 'none';
-        if(foot)   foot.style.display   = 'flex';
-        if(inp)    inp.disabled          = false;
-        if(sendB)  sendB.disabled        = false;
-        // Pulse the float button so student notices if widget was already open
-        const floatBtn = document.querySelector('.float-btn.chat-btn');
-        if(floatBtn) floatBtn.style.boxShadow = '0 0 0 4px #EF4444, 0 10px 28px rgba(61,126,166,0.4)';
-      }
-    });
-  } else {
-    // No Firebase  poll localStorage fallback (same-browser testing only)
-    startLocalChatPolling(sessionId);
-  }
-
   // Show unread badge on chat float button
   const chatFloatBtn = document.querySelector('.float-btn.chat-btn');
   if(chatFloatBtn) chatFloatBtn.style.boxShadow='0 0 0 3px #EF4444, 0 10px 28px rgba(61,126,166,0.4)';
+  return sessionSaved;
 }
 
 function collectChatMessages(){
@@ -4478,106 +4696,44 @@ applyDisplaySettings();
    floating widget on page load  no separate page needed.
  */
 async function restoreMyConversation(){
-  // Sync all sessions for this device from Firebase into localStorage
-  // so the inbox view can render them without needing Firebase to be open
-  if(firebaseReady){
-    try{
-      const snap = await db.collection('chats').where('deviceId','==',MY_DEVICE_ID).get();
-      if(!snap.empty){
-        const docs = snap.docs.map(d=>d.data());
-        // Merge into local cache
-        let local=[];
-        try{ local=JSON.parse(localStorage.getItem('ea_chats')||'[]'); }catch(e){}
-        docs.forEach(doc=>{
-          const idx=local.findIndex(s=>String(s.id)===String(doc.id));
-          if(idx>=0) local[idx]=doc; else local.unshift(doc);
-        });
-        localStorage.setItem('ea_chats',JSON.stringify(local));
-        // Remember the most recently active session
-        docs.sort((a,b)=>lastActivityTsLocal(b)-lastActivityTsLocal(a));
-        if(docs[0]) localStorage.setItem('ea_my_session_id', docs[0].id);
-      }
-    }catch(err){ console.warn('Session sync failed:', err); }
-  }
-
-  // Set up live Firestore listener for all sessions belonging to this device
-  // so new admin replies auto-appear in the inbox and thread views
-  if(firebaseReady){
-    try{
-      db.collection('chats').where('deviceId','==',MY_DEVICE_ID)
-        .onSnapshot(snap=>{
-          // Update local cache with latest data
-          let local=[];
-          try{ local=JSON.parse(localStorage.getItem('ea_chats')||'[]'); }catch(e){}
-          snap.docs.forEach(doc=>{
-            const data=doc.data();
-            const idx=local.findIndex(s=>String(s.id)===String(data.id));
-            if(idx>=0) local[idx]=data; else local.unshift(data);
-          });
-          localStorage.setItem('ea_chats',JSON.stringify(local));
-
-          // If inbox is visible, refresh it
-          if(chatOpen && activeChatView==='inbox') renderChatInbox(false);
-          if(chatExpanded && currentExpandedView==='inbox') renderChatInbox(true);
-          // If a specific thread is open, refresh it with latest data
-          if(chatOpen && activeChatView==='thread' && activeThreadSessionId){
-            const updated=local.find(s=>String(s.id)===String(activeThreadSessionId));
-            if(updated){
-              const prevCount=(window._threadReplyCount||0);
-              const newCount=(updated.adminReplies||[]).length;
-              if(newCount>prevCount){
-                window._threadReplyCount=newCount;
-                renderThreadMessages(updated,'chatBody');
-                if(chatExpanded && currentExpandedView==='thread') renderThreadMessages(updated,'expChatBody');
-                // Pulse float button to alert student
-                const floatBtn=document.querySelector('.float-btn.chat-btn');
-                if(floatBtn) floatBtn.style.boxShadow='0 0 0 4px #EF4444, 0 10px 28px rgba(61,126,166,0.4)';
-              }
-            }
-          }
-          // If widget is closed, show unread badge on float button
-          if(!chatOpen){
-            const hasUnread=local.some(s=>s.deviceId===MY_DEVICE_ID && (s.adminReplies||[]).length>0 && !s.clientRead);
-            const floatBtn=document.querySelector('.float-btn.chat-btn');
-            if(floatBtn && hasUnread)
-              floatBtn.style.boxShadow='0 0 0 4px #EF4444, 0 10px 28px rgba(61,126,166,0.4)';
-          }
-        });
-    }catch(err){ console.warn('Session listener failed:', err); }
-  } else {
-    // No Firebase  poll localStorage for changes (same-device fallback)
-    startLocalChatPolling(localStorage.getItem('ea_my_session_id'));
-  }
+  const refresh=async()=>{
+    let local=[];
+    try{ local=JSON.parse(localStorage.getItem('ea_chats')||'[]'); }catch(e){}
+    let changed=false;
+    for(const previous of local){
+      const token=getChatApiToken(previous.id);
+      if(!token) continue;
+      try{
+        const result=await requestChatApi(`/${encodeURIComponent(previous.id)}`,{token});
+        const updated=result.chat;
+        const index=local.findIndex(session=>String(session.id)===String(updated.id));
+        if(index>=0) local[index]=updated;
+        changed=true;
+      }catch(err){ console.warn('Chat session restore failed:',err); }
+    }
+    if(changed) localStorage.setItem('ea_chats',JSON.stringify(local));
+    if(chatOpen && activeChatView==='inbox') renderChatInbox(false);
+    if(chatExpanded && currentExpandedView==='inbox') renderChatInbox(true);
+    if(chatOpen && activeChatView==='thread' && activeThreadSessionId){
+      const updated=local.find(session=>String(session.id)===String(activeThreadSessionId));
+      if(updated) renderThreadMessages(updated,'chatBody');
+    }
+    if(chatExpanded && currentExpandedView==='thread' && activeThreadSessionId){
+      const updated=local.find(session=>String(session.id)===String(activeThreadSessionId));
+      if(updated) renderThreadMessages(updated,'expChatBody');
+    }
+    if(!chatOpen){
+      const hasUnread=local.some(session=>(session.adminReplies||[]).length>0&&!session.clientRead);
+      const floatBtn=document.querySelector('.float-btn.chat-btn');
+      if(floatBtn) floatBtn.style.boxShadow=hasUnread?'0 0 0 4px #EF4444, 0 10px 28px rgba(61,126,166,0.4)':'';
+    }
+  };
+  await refresh();
+  if(_studentChatPollTimer) clearInterval(_studentChatPollTimer);
+  _studentChatPollTimer=setInterval(refresh,5000);
 }
 
-/* Poll the local cache for this session every few seconds and re-render if anything changed.
-   This is the same-device fallback that guarantees admin replies are never silently lost. */
-let _localChatPollTimer = null;
-let _lastSeenReplyCount = -1;
-function startLocalChatPolling(sessionId){
-  if(_localChatPollTimer) clearInterval(_localChatPollTimer);
-  _localChatPollTimer = setInterval(()=>{
-    try{
-      const local = JSON.parse(localStorage.getItem('ea_chats')||'[]');
-      const session = local.find(s=>String(s.id)===String(sessionId));
-      if(!session) return;
-      const replyCount = (session.adminReplies||[]).length + (session.studentReplies||[]).length;
-      if(replyCount !== _lastSeenReplyCount){
-        _lastSeenReplyCount = replyCount;
-        renderRestoredConversation(session);
-      }
-    }catch(e){}
-  }, 3000);
-}
-
-/* Local mirror of admin.html's lastActivityTs  used only for sorting candidate sessions found by deviceId */
-function lastActivityTsLocal(session){
-  let latest = session.createdAt || 0;
-  (session.messages||[]).forEach(m=>{ if(m.ts && m.ts>latest) latest=m.ts; });
-  (session.adminReplies||[]).forEach(r=>{ const ts = typeof r==='string'?0:(r.ts||0); if(ts>latest) latest=ts; });
-  (session.studentReplies||[]).forEach(r=>{ const ts = typeof r==='string'?0:(r.ts||0); if(ts>latest) latest=ts; });
-  return latest;
-}
+let _studentChatPollTimer=null;
 
 /* Render a full session's message history into the floating widget body */
 /* 
@@ -4610,22 +4766,18 @@ window.addEventListener('storage', e=>{
   // Admin sent a reply
   if(e.key && e.key.startsWith('ea_admin_reply_') && e.newValue){
     try{
-      const reply = JSON.parse(e.newValue);
-      const body = document.getElementById('chatBody');
-      if(body){
-        // Show in chat even if widget is closed  open it
-        if(!chatOpen) toggleChat();
-        const ts = reply.ts || Date.now();
-        addChatMsg(reply.text, 'admin', { ts, time: new Date(ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
-        // Re-enable student input so they can reply
-        chatEnded = false;
-        adminReplyMode = true;
-        document.getElementById('chatEndBanner').style.display = 'none';
-        document.getElementById('chatFoot').style.display = 'flex';
-        const inp = document.getElementById('chatInput');
-        inp.disabled = false;
-        inp.placeholder = 'Reply to support...';
-        document.getElementById('chatSendBtn').disabled = false;
+      const sessionId=e.key.slice('ea_admin_reply_'.length);
+      if(chatExpanded){
+        activeThreadSessionId=sessionId;
+        currentChatSessionId=sessionId;
+        showExpandedView('thread');
+        loadAndRenderThread(sessionId,'expChatBody',document.getElementById('expThreadLabel'));
+      }else{
+        if(!chatOpen){
+          chatOpen=true;
+          document.getElementById('chatWidget').classList.add('open');
+        }
+        openChatThread(sessionId);
       }
     }catch(err){ console.warn('Admin reply error:', err); }
   }

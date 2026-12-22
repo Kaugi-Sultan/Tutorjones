@@ -66,6 +66,10 @@ The dashboard supports creating, editing, publishing, unpublishing, and deleting
 
 The admin dashboard's **Bookings & site tools** link opens the legacy `admin.html` dashboard at `/admin.html`; its **Editorial Desk** link opens the local CMS at `http://localhost:3000/admin` for development. Run `npm run dev` in `blog-cms` before using that link. The link exchanges the signed-in Firebase admin's token for a CMS session, so no second sign-in is needed. The Firebase account must use the configured admin email and password and have the `admin: true` custom claim. Signing out of either dashboard clears both sessions.
 
+Live chat sessions and messages are stored in PostgreSQL through `/api/chat`; chat message storage and polling do not use Firebase. Student access uses a random per-conversation token whose hash is stored in the database, and admin inbox/reply routes require the signed CMS session cookie. Apply the `20261222000000_add_chat` migration before deploying this version. Existing chat records in Firebase are not migrated automatically.
+
+Booking submissions and the legacy admin bookings table are stored in PostgreSQL through `/api/bookings`, independently of Firebase. Apply the `20261222000001_add_bookings` migration before deploying this version. Existing Firebase bookings are not migrated automatically.
+
 To grant the Firebase claim, use a service-account key for Firebase project `tutorjones` with Firebase Authentication Admin permissions. Keep the key outside source control. From the repository root in PowerShell, set its path and pass the same email configured as `ADMIN_EMAIL` in `blog-cms/.env`:
 
 ```powershell
@@ -140,6 +144,7 @@ npm run db:studio
 
 - `app/blog` — published-only journal and article pages
 - `app/api/public/posts` — cross-origin, published-only preview feed for the legacy site
+- `app/api/chat` — PostgreSQL-backed student and admin chat API
 - `app/admin` — authenticated editorial desk and CRUD screens
 - `app/actions` — server-only login, logout, and post mutations
 - `app/api/media` — authenticated PostgreSQL-backed image uploads and public raster reads

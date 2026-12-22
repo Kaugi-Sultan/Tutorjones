@@ -38,6 +38,66 @@ model Media {
   createdAt DateTime @default(now())
 }
 
+model ChatSession {
+  id        String        @id @default(uuid())
+  tokenHash String
+  deviceId  String?
+  name      String        @default("Student")
+  contact   String        @default("N/A")
+  service   String        @default("Live Chat")
+  detail    String        @default("Conversation in progress")
+  deadline  String        @default("N/A")
+  status    String        @default("new")
+  unread    Boolean       @default(true)
+  clientRead Boolean      @default(false)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  messages  ChatMessage[]
+
+  @@index([updatedAt])
+}
+
+model ChatMessage {
+  id        String        @id @default(uuid())
+  sessionId String
+  sender    ChatSender
+  text      String        @db.Text
+  createdAt DateTime      @default(now())
+  session   ChatSession   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}
+
+model Booking {
+  id            String   @id @default(uuid())
+  deviceId      String?
+  name          String
+  email         String
+  phone         String
+  country       String
+  service       String
+  platform      String
+  course        String
+  deadline      String
+  instructions  String   @db.Text
+  submittedAt   String
+  files         Json     @default("[]")
+  status        String   @default("new")
+  source        String   @default("booking_form")
+  linkedChatId  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}
+
+enum ChatSender {
+  STUDENT
+  ADMIN
+  BOT
+}
+
 enum PostStatus {
   DRAFT
   PUBLISHED

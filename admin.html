@@ -345,7 +345,7 @@ tbody tr:hover td{background:var(--blue-light)}
       <div class="panel active" id="panel-dashboard">
         <div class="notice" id="dashFirebaseWarning" style="display:none">
           <span class="notice-icon">⚠️</span>
-          <div><strong>Cross-device sync is OFF.</strong> Bookings and chats only appear on this exact browser right now. <button onclick="showPanel('integrations',document.querySelectorAll('.nav-item')[5])" style="background:none;border:none;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit">Set up Firebase (free, 5 min) →</button></div>
+          <div><strong id="dashFirebaseWarningTitle">Cross-device sync is OFF.</strong> <span id="dashFirebaseWarningText">Bookings and chats only appear on this exact browser right now.</span> <button onclick="showPanel('integrations',document.querySelectorAll('.nav-item')[5])" style="background:none;border:none;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit">Review Firebase settings →</button></div>
         </div>
         <!-- Verification alert — appears whenever students are waiting for a code -->
         <div id="dashVerifyAlert" style="display:none;background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:1.5px solid #F59E0B;border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;display:none;align-items:center;justify-content:space-between;gap:12px">
@@ -656,6 +656,50 @@ const AUTH_APP_NAME = 'tutorjones-admin-auth';
 
 let firebaseReady = false;
 let db = null;
+const firebaseSyncErrors = {};
+function reportFirebaseSyncError(area, operation, err){
+  const key=`${area}:${operation}`;
+  firebaseSyncErrors[key]=err && (err.code || err.message) || 'unknown error';
+  console.error(`Firebase ${key} failed:`,err);
+  renderFirebaseSyncStatus();
+}
+function clearFirebaseSyncError(area, operation){
+  delete firebaseSyncErrors[`${area}:${operation}`];
+  renderFirebaseSyncStatus();
+}
+function renderFirebaseSyncStatus(){
+  const warning=document.getElementById('dashFirebaseWarning');
+  const title=document.getElementById('dashFirebaseWarningTitle');
+  const text=document.getElementById('dashFirebaseWarningText');
+  const errors=Object.entries(firebaseSyncErrors);
+  if(warning){
+    warning.style.display=!firebaseReady||errors.length?'flex':'none';
+    if(title && text){
+      title.textContent=firebaseReady?'Firebase sync is reporting errors.':'Cross-device sync is OFF.';
+      text.textContent=firebaseReady
+        ? `${errors.map(([area,code])=>`${area} (${code})`).join(', ')}. Check Firestore permissions and try again.`
+        : 'Bookings, chats, and feedback will not reach the admin dashboard until Firebase is available.';
+    }
+  }
+  const badge=document.getElementById('fbBadge');
+  const status=document.getElementById('fbStatusText');
+  const card=document.getElementById('firebaseStatusCard');
+  if(firebaseReady && badge && status && card){
+    if(errors.length){
+      badge.textContent='⚠️ Sync Error';
+      badge.style.background='#FEF2F2';
+      badge.style.color='#991B1B';
+      status.textContent=`Firebase initialized, but ${errors.map(([area,code])=>`${area} (${code})`).join(', ')} failed. Check Firestore permissions.`;
+      card.style.borderColor='#EF4444';
+    }else{
+      badge.textContent='✅ Connected';
+      badge.style.background='var(--green-light)';
+      badge.style.color='var(--green)';
+      status.textContent='Bookings, chats, and feedback are syncing live across all devices.';
+      card.style.borderColor='var(--green-mid)';
+    }
+  }
+}
 function isFirebaseConfigured(){ return FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== 'YOUR_FIREBASE_API_KEY'; }
 if(isFirebaseConfigured()){
   if(typeof firebase === 'undefined'){
@@ -781,7 +825,7 @@ if(firebaseReady){
           // Verify this account actually has the admin custom claim
           const token = await user.getIdTokenResult();
           if(token.claims.admin === true){
-            showDashboard(user);
+            await showDashboard(user);
           } else {
             // Signed in but not an admin — sign them out immediately
             await auth.signOut();
@@ -835,7 +879,7 @@ async function doLogin(){
     const cred = await auth.signInWithEmailAndPassword(email, pass);
     const token = await cred.user.getIdTokenResult(true); // force-refresh to get latest claims
     if(token.claims.admin === true){
-      showDashboard(cred.user);
+      await showDashboard(cred.user);
     } else {
       await auth.signOut();
       showLoginError('This account does not have admin access.');
@@ -861,7 +905,19 @@ function showLoginError(msg){
   setTimeout(()=>el.classList.remove('show'), 5000);
 }
 
-function showDashboard(user){
+async function showDashboard(user){
+  const idToken=await user.getIdToken();
+  const response=await fetch('/api/admin/session',{
+    method:'POST',
+    headers:{Authorization:`Bearer ${idToken}`},
+    credentials:'same-origin',
+    cache:'no-store',
+  });
+  if(!response.ok) throw new Error(`Admin session could not be established (${response.status}).`);
+  db = auth.app.firestore();
+  try{ db.settings({ experimentalForceLongPolling: true, merge: true }); }catch(error){
+    try{ db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); }catch(settingsError){}
+  }
   document.getElementById('authLoading').classList.add('hidden');
   document.getElementById('loginScreen').classList.add('hidden');
   document.getElementById('app').classList.add('show');
@@ -923,46 +979,83 @@ function showPanel(id,btn){
    DATA STORE — Firebase (shared, cross-device) with localStorage cache fallback
 ═══════════════════════════════════════════ */
 let _ordersCache = [];
+let _ordersLoaded = false;
 let _chatsCache = [];
 let _feedbackCache = [];
 
-function getOrders(){ return _ordersCache.length ? _ordersCache : readLocal('ea_orders'); }
+function getOrders(){ return _ordersLoaded ? _ordersCache : readLocal('ea_orders'); }
 function getChatSessions(){ return _chatsCache.length ? _chatsCache : readLocal('ea_chats'); }
 function getFeedback(){ return _feedbackCache.length ? _feedbackCache : readLocal('ea_feedback'); }
 function readLocal(key){ try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch{ return []; } }
 
-function saveOrders(d){ _ordersCache=d; localStorage.setItem('ea_orders',JSON.stringify(d)); }
+function saveOrders(d){ _ordersCache=d; _ordersLoaded=true; localStorage.setItem('ea_orders',JSON.stringify(d)); }
 function saveChatSessions(d){ _chatsCache=d; localStorage.setItem('ea_chats',JSON.stringify(d)); }
 function saveFeedbackList(d){ _feedbackCache=d; localStorage.setItem('ea_feedback',JSON.stringify(d)); }
 
-/* Update a single order — writes to Firestore if available, else localStorage */
+/* Update a booking through the authenticated PostgreSQL API. */
 async function updateOrder(order){
   const list = getOrders();
   const idx = list.findIndex(o=>o.id===order.id);
   if(idx>=0) list[idx]=order; else list.unshift(order);
   saveOrders(list);
-  if(firebaseReady){
-    try{ await db.collection('orders').doc(String(order.id)).set(order); }
-    catch(err){ console.warn('Order update failed:', err); }
+  try{
+    const response=await fetch(`/api/bookings/${encodeURIComponent(order.id)}`,{
+      method:'PATCH',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',
+      body:JSON.stringify({status:order.status}),
+    });
+    if(!response.ok) throw new Error(`Booking update failed (${response.status}).`);
+  }catch(err){
+    console.error('Booking update failed:',err);
+    void refreshAdminOrders().catch(refreshError=>console.warn('Could not reload bookings:',refreshError));
   }
 }
 async function deleteOrderRemote(id){
   const list = getOrders().filter(o=>o.id!==id);
   saveOrders(list);
-  if(firebaseReady){
-    try{ await db.collection('orders').doc(String(id)).delete(); }
-    catch(err){ console.warn('Order delete failed:', err); }
+  try{
+    const response=await fetch(`/api/bookings/${encodeURIComponent(id)}`,{
+      method:'DELETE',credentials:'same-origin',cache:'no-store',
+    });
+    if(!response.ok) throw new Error(`Booking deletion failed (${response.status}).`);
+  }catch(err){
+    console.error('Booking deletion failed:',err);
+    void refreshAdminOrders().catch(refreshError=>console.warn('Could not reload bookings:',refreshError));
   }
 }
 async function updateChatSession(session){
-  const list = getChatSessions();
-  const idx = list.findIndex(s=>s.id===session.id);
-  if(idx>=0) list[idx]=session; else list.unshift(session);
+  const firstMessage=session.messages?.find(message=>message.text)?.text||'Support would like to contact you about your booking.';
+  const response=await fetch('/api/chat',{
+    method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',
+    body:JSON.stringify({name:session.name,contact:session.contact,service:session.service,
+      detail:session.detail,deadline:session.deadline,deviceId:session.deviceId,firstMessage}),
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||`Could not create chat (${response.status}).`);
+  Object.assign(session,result.chat);
+  try{localStorage.setItem(`ea_chat_token_${session.id}`,result.token)}catch(e){}
+  const list=getChatSessions();
+  const idx=list.findIndex(item=>item.id===session.id);
+  if(idx>=0)list[idx]=session;else list.unshift(session);
   saveChatSessions(list);
-  if(firebaseReady){
-    try{ await db.collection('chats').doc(String(session.id)).set(session); }
-    catch(err){ console.warn('Chat update failed:', err); }
-  }
+}
+async function saveAdminChatReply(sessionId, reply){
+  const response=await fetch(`/api/chat/${encodeURIComponent(sessionId)}/messages`,{
+    method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',
+    body:JSON.stringify({text:reply.text}),
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||`Reply could not be sent (${response.status}).`);
+  saveChatSessions(getChatSessions().map(session=>String(session.id)===String(sessionId)?result.chat:session));
+}
+async function markChatRead(session){
+  session.unread=false;
+  saveChatSessions(getChatSessions());
+  try{
+    await fetch(`/api/chat/${encodeURIComponent(session.id)}`,{
+      method:'PATCH',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',
+      body:JSON.stringify({unread:false}),
+    });
+  }catch(err){console.warn('Could not mark chat as read:',err)}
 }
 async function updateFeedback(item){
   const list = getFeedback();
@@ -970,54 +1063,44 @@ async function updateFeedback(item){
   if(idx>=0) list[idx]=item; else list.unshift(item);
   saveFeedbackList(list);
   if(firebaseReady){
-    try{ await db.collection('feedback').doc(String(item.id)).set(item); }
-    catch(err){ console.warn('Feedback update failed:', err); }
+    try{
+      await db.collection('feedback').doc(String(item.id)).set(item);
+      clearFirebaseSyncError('feedback','write');
+    }catch(err){
+      reportFirebaseSyncError('feedback','write',err);
+    }
   }
 }
 async function deleteFeedbackRemote(id){
   const list = getFeedback().filter(f=>f.id!==id);
   saveFeedbackList(list);
   if(firebaseReady){
-    try{ await db.collection('feedback').doc(String(id)).delete(); }
-    catch(err){ console.warn('Feedback delete failed:', err); }
+    try{
+      await db.collection('feedback').doc(String(id)).delete();
+      clearFirebaseSyncError('feedback','write');
+    }catch(err){
+      reportFirebaseSyncError('feedback','write',err);
+    }
   }
 }
 
-/* ═══════════════════════════════════════════
-   REAL-TIME LISTENERS (Firestore) — this is what fixes
-   "booking doesn't appear on admin side" across devices
-═══════════════════════════════════════════ */
+/* Firebase listeners remain for feedback and verification only. */
 function startRealtimeListeners(){
   if(!firebaseReady){
     console.warn('Firebase not configured — admin will only see local browser data. Refreshing every few seconds from localStorage instead.');
     return;
   }
-  db.collection('orders').orderBy('createdAt','desc').onSnapshot(snap=>{
-    _ordersCache = snap.docs.map(d=>d.data());
-    localStorage.setItem('ea_orders', JSON.stringify(_ordersCache)); // keep cache warm
-    refreshDashboard();
-    if(document.getElementById('panel-orders').classList.contains('active')) renderOrdersTable();
-  }, err=>console.warn('Orders listener error:', err));
-
-  db.collection('chats').orderBy('createdAt','desc').onSnapshot(snap=>{
-    _chatsCache = snap.docs.map(d=>d.data());
-    localStorage.setItem('ea_chats', JSON.stringify(_chatsCache));
-    refreshDashboard();
-    if(document.getElementById('panel-chat').classList.contains('active')){
-      renderAdminSessions();
-      if(activeChatId) loadChatSession(activeChatId);
-    }
-  }, err=>console.warn('Chats listener error:', err));
-
   db.collection('feedback').orderBy('createdAt','desc').onSnapshot(snap=>{
+    clearFirebaseSyncError('feedback','listen');
     _feedbackCache = snap.docs.map(d=>d.data());
     localStorage.setItem('ea_feedback', JSON.stringify(_feedbackCache));
     refreshDashboard();
     if(document.getElementById('panel-feedback').classList.contains('active')) renderFeedbackList();
-  }, err=>console.warn('Feedback listener error:', err));
+  }, err=>reportFirebaseSyncError('feedback','listen',err));
 
   // Verification requests listener
   db.collection('verifications').where('status','==','pending').onSnapshot(snap=>{
+    clearFirebaseSyncError('verifications','listen');
     const count = snap.size;
     const badge = document.getElementById('verifyBadge');
     if(badge){ badge.style.display = count>0?'inline':'none'; badge.textContent = count; }
@@ -1043,7 +1126,49 @@ function startRealtimeListeners(){
     }
 
     if(document.getElementById('panel-clients').classList.contains('active')) renderVerifyQueue();
-  }, err=>console.warn('Verify listener error:', err));
+  }, err=>reportFirebaseSyncError('verifications','listen',err));
+}
+
+let _adminOrderPollTimer=null;
+async function refreshAdminOrders(){
+  const response=await fetch('/api/bookings',{credentials:'same-origin',cache:'no-store'});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||`Bookings could not be loaded (${response.status}).`);
+  _ordersCache=result.bookings||[];
+  _ordersLoaded=true;
+  localStorage.setItem('ea_orders',JSON.stringify(_ordersCache));
+  localStorage.setItem('ea_orders_updated',String(Date.now()));
+  refreshDashboard();
+  if(document.getElementById('panel-orders').classList.contains('active')) renderOrdersTable();
+}
+function startAdminOrderPolling(){
+  if(_adminOrderPollTimer) clearInterval(_adminOrderPollTimer);
+  const poll=()=>refreshAdminOrders().catch(error=>console.warn('Booking refresh failed:',error));
+  void poll();
+  _adminOrderPollTimer=setInterval(poll,5000);
+}
+
+let _adminChatPollTimer=null;
+async function refreshAdminChats(){
+  const response=await fetch('/api/chat',{credentials:'same-origin',cache:'no-store'});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||`Chat inbox could not be loaded (${response.status}).`);
+  const previous=_chatsCache;
+  _chatsCache=result.sessions||[];
+  localStorage.setItem('ea_chats',JSON.stringify(_chatsCache));
+  refreshDashboard();
+  if(document.getElementById('panel-chat').classList.contains('active')){
+    renderAdminSessions();
+    const oldSession=previous.find(session=>String(session.id)===String(activeChatId));
+    const newSession=_chatsCache.find(session=>String(session.id)===String(activeChatId));
+    if(newSession&&lastActivityTs(oldSession||{})!==lastActivityTs(newSession)) loadChatSession(activeChatId);
+  }
+}
+function startAdminChatPolling(){
+  if(_adminChatPollTimer) clearInterval(_adminChatPollTimer);
+  const poll=()=>refreshAdminChats().catch(error=>console.warn('Admin chat refresh failed:',error));
+  void poll();
+  _adminChatPollTimer=setInterval(poll,4000);
 }
 
 /* ═══════════════════════════════════════════
@@ -1058,9 +1183,11 @@ function loadAll(){
   loadIntegrationStatus();
   loadDisplayForm();
   startRealtimeListeners();
+  startAdminOrderPolling();
+  startAdminChatPolling();
   pollForNewData(); // local-only fallback polling (works even without Firebase)
   const warn=document.getElementById('dashFirebaseWarning');
-  if(warn) warn.style.display = firebaseReady ? 'none' : 'flex';
+  if(warn) renderFirebaseSyncStatus();
 }
 
 /* ═══════════════════════════════════════════
@@ -1479,7 +1606,7 @@ function loadChatSession(id){
   const sessions=getChatSessions();
   const s=sessions.find(x=>x.id===id);
   if(!s)return;
-  if(s.unread){ s.unread=false; updateChatSession(s); } // sync read status
+  if(s.unread) markChatRead(s);
   renderAdminSessions();
 
   // Header
@@ -1533,24 +1660,29 @@ async function sendAdminReply(){
   const ta=document.getElementById('adminReplyText');
   const txt=ta.value.trim();
   if(!txt||!activeChatId)return;
-  const sessions=getChatSessions();
-  const s=sessions.find(x=>x.id===activeChatId);
-  if(!s)return;
-  if(!s.adminReplies)s.adminReplies=[];
+  const sessionId=activeChatId;
   const replyObj={ text: txt, ts: Date.now() };
-  s.adminReplies.push(replyObj);
-  ta.value='';
+  const sendBtn=document.getElementById('adminSendBtn');
+  sendBtn.disabled=true;
 
   // Show in admin view immediately (optimistic UI)
   appendAdminMsgRow('admin-sent', txt, replyObj.ts);
   document.getElementById('adminMsgs').scrollTop = document.getElementById('adminMsgs').scrollHeight;
 
-  // ── Save via Firebase (real-time, reaches student on ANY device) ──
-  await updateChatSession(s);
-
-  // Also signal same-browser student tab via localStorage (works even without Firebase)
-  localStorage.setItem('ea_admin_reply_'+activeChatId, JSON.stringify({text:txt,ts:Date.now()}));
-  localStorage.setItem('ea_chats_updated', Date.now().toString());
+  try{
+    await saveAdminChatReply(sessionId,replyObj);
+    ta.value='';
+    // Same-browser fallback for a student tab sharing localStorage.
+    localStorage.setItem('ea_admin_reply_'+sessionId,JSON.stringify(replyObj));
+  }catch(err){
+    console.error('Admin chat reply could not be saved:',err);
+    if(firebaseReady) reportFirebaseSyncError('chats','write',err);
+    ta.value=txt;
+    if(activeChatId===sessionId) loadChatSession(sessionId);
+    alert('Your reply could not be sent. Please try again.');
+  }finally{
+    if(activeChatId===sessionId) sendBtn.disabled=false;
+  }
 }
 function handleAdminKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAdminReply()}}
 function appendAdminMsgRow(cls, text, ts){
@@ -1611,7 +1743,12 @@ function loadIntegrationStatus(){
   const fbBadge=document.getElementById('fbBadge');
   const fbText=document.getElementById('fbStatusText');
   const fbCard=document.getElementById('firebaseStatusCard');
-  if(firebaseReady){
+  if(firebaseReady && Object.keys(firebaseSyncErrors).length){
+    fbBadge.textContent='⚠️ Sync Error';
+    fbBadge.style.background='#FEF2F2';fbBadge.style.color='#991B1B';
+    fbText.textContent=`Firebase initialized, but ${Object.entries(firebaseSyncErrors).map(([area,code])=>`${area} (${code})`).join(', ')} failed. Check Firestore permissions.`;
+    fbCard.style.borderColor='#EF4444';
+  } else if(firebaseReady){
     fbBadge.textContent='✅ Connected';
     fbBadge.style.background='var(--green-light)';fbBadge.style.color='var(--green)';
     fbText.innerHTML='<strong style="color:var(--green)">Bookings, chats, and feedback are syncing live across all devices.</strong> Students can book from their phone and you\'ll see it here instantly.';
