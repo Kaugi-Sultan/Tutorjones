@@ -64,17 +64,19 @@ Open [http://localhost:3000/](http://localhost:3000/) for the main website, [htt
 
 The dashboard supports creating, editing, publishing, unpublishing, and deleting posts. Draft posts are available only in the authenticated dashboard and are excluded from public listing, search, article pages, and metadata. Article bodies accept Markdown; embedded raw HTML is not rendered. The editor toolbar inserts Markdown at the current selection and previews using the same raw-HTML-disabled renderer. Uploaded JPEG, PNG, GIF, and WebP files (up to 5 MiB) are stored as PostgreSQL byte data and inserted into the article as `/api/media/{id}` image links.
 
-The admin dashboard's **Bookings & site tools** link opens the legacy `admin.html` dashboard at `/admin.html`; its **Editorial Desk** link opens the local CMS at `http://localhost:3000/admin` for development. Run `npm run dev` in `blog-cms` before using that link. The link exchanges the signed-in Firebase admin's token for a CMS session, so no second sign-in is needed. The Firebase account must use the configured admin email and password and have the `admin: true` custom claim. Signing out of either dashboard clears both sessions.
+The admin dashboard's **Bookings & site tools** link opens the legacy `admin.html` dashboard at `/admin.html`; its **Editorial Desk** link opens the local CMS at `http://localhost:3000/admin` for development. Run `npm run dev` in `blog-cms` before using that link. The link exchanges the signed-in Firebase admin's token for a CMS session, so no second sign-in is needed. Firebase accounts must be listed in `ADMIN_EMAIL` or the comma-separated `ADMIN_EMAILS` setting and have the `admin: true` custom claim. Signing out of either dashboard clears both sessions.
 
 Live chat sessions and messages are stored in PostgreSQL through `/api/chat`; chat message storage and polling do not use Firebase. Student access uses a random per-conversation token whose hash is stored in the database, and admin inbox/reply routes require the signed CMS session cookie. Apply the `20261222000000_add_chat` migration before deploying this version. Existing chat records in Firebase are not migrated automatically.
 
 Booking submissions and the legacy admin bookings table are stored in PostgreSQL through `/api/bookings`, independently of Firebase. Apply the `20261222000001_add_bookings` migration before deploying this version. Existing Firebase bookings are not migrated automatically.
 
-To grant the Firebase claim, use a service-account key for Firebase project `tutorjones` with Firebase Authentication Admin permissions. Keep the key outside source control. From the repository root in PowerShell, set its path and pass the same email configured as `ADMIN_EMAIL` in `blog-cms/.env`:
+To grant the Firebase claim, use a service-account key for Firebase project `tutorjones` with Firebase Authentication Admin permissions. Keep the key outside source control. From the repository root in PowerShell, set its path and pass the user's email or Firebase UID:
 
 ```powershell
 $env:GOOGLE_APPLICATION_CREDENTIALS = (Resolve-Path ".\path\to\service-account.json").Path
-node .\grant-admin.cjs admin@example.com
+node .\grant-admin.cjs support@tutorjones.com
+# Or target a user directly by Firebase UID:
+node .\grant-admin.cjs c4utyPQ0BiYqozRSJ8GCroIvk1j2
 ```
 
 Replace the example path and email with your own. If a service-account key has ever been committed or shared, revoke it and create a replacement before using this command. Sign in again after granting the claim so Firebase issues a refreshed token.
@@ -89,7 +91,9 @@ Set these variables in the hosting provider's secret/environment-variable settin
 
 - `DATABASE_URL` — the pooled production database connection URI used by the app.
 - `DATABASE_URL_UNPOOLED` — the direct production database connection URI used for Prisma migrations.
-- `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `ADMIN_SESSION_SECRET` — production admin settings. Generate a new session secret and password hash; do not reuse development values.
+- `ADMIN_EMAIL` — primary CMS sign-in email.
+- `ADMIN_EMAILS` — optional comma-separated additional Firebase admin emails allowed to exchange a verified Firebase token for a CMS session.
+- `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` — production CMS credentials. Generate a new session secret and password hash; do not reuse development values.
 - `FIREBASE_SERVICE_ACCOUNT_JSON` — server-only service-account JSON used for Firebase token-revocation checks during single sign-on. Alternatively, configure Application Default Credentials with `GOOGLE_APPLICATION_CREDENTIALS`. Local development can verify signed Firebase ID tokens without these credentials; those CMS sessions expire with the Firebase ID token.
 
 Before deploying, make sure the configured Firebase project has email/password sign-in enabled, the admin account uses the configured email and password with the `admin: true` custom claim, and the production domain is authorized in Firebase Authentication. The Firebase client configuration is in `lib/firebase-auth-client.ts`.

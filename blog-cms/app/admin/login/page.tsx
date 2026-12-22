@@ -24,7 +24,7 @@ export default async function LoginPage() {
       <div className="auth-card">
         <span className="eyebrow"><span className="eyebrow-line" /> EDITORIAL DESK</span>
         <h2>Welcome back.</h2>
-        <p>Sign in with the administrator account configured for this installation.</p>
+        <p>Sign in with an authorized Firebase administrator account.</p>
         <LoginForm />
       </div>
     </section>

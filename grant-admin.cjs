@@ -1,9 +1,9 @@
 
 const admin = require("firebase-admin");
 
-const email = process.argv[2]?.trim();
-if (!email) {
-  console.error("Usage: node grant-admin.cjs <firebase-admin-email>");
+const identifier = process.argv[2]?.trim();
+if (!identifier) {
+  console.error("Usage: node grant-admin.cjs <firebase-admin-email-or-uid>");
   process.exitCode = 1;
 } else if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
   console.error("Set GOOGLE_APPLICATION_CREDENTIALS to a Firebase service-account JSON file.");
@@ -15,7 +15,9 @@ if (!email) {
   });
 
   async function grantAdmin() {
-    const user = await admin.auth().getUserByEmail(email);
+    const user = identifier.includes("@")
+      ? await admin.auth().getUserByEmail(identifier)
+      : await admin.auth().getUser(identifier);
     await admin.auth().setCustomUserClaims(user.uid, {
       ...user.customClaims,
       admin: true,

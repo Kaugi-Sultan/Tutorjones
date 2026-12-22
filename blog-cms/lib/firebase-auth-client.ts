@@ -1,6 +1,7 @@
 "use client";
 
 type FirebaseCompatUser = {
+  getIdToken(forceRefresh?: boolean): Promise<string>;
   getIdTokenResult(forceRefresh?: boolean): Promise<{ claims: Record<string, unknown> }>;
 };
 
@@ -87,7 +88,7 @@ export async function signInFirebaseAdmin(email: string, password: string) {
     await auth.signOut();
     return false;
   }
-  return true;
+  return credential.user.getIdToken(true);
 }
 
 export async function signOutFirebaseAdmin() {

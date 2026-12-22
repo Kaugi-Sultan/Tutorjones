@@ -9,3 +9,4 @@ coverage/
 npm-debug.log*
 *.tsbuildinfo
 blog-cms/certificates/
+tutorjones-firebase-adminsdk-*.json

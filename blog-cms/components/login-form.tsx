@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { loginAction, type LoginState } from "@/app/actions/auth";
 import {
   firebaseAuthErrorMessage,
   signInFirebaseAdmin,
@@ -24,24 +23,30 @@ export function LoginForm() {
     const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
 
-    let isFirebaseAdmin: boolean;
+    let idToken: string | false;
     try {
-      isFirebaseAdmin = await signInFirebaseAdmin(email, password);
+      idToken = await signInFirebaseAdmin(email, password);
     } catch (authError) {
       setError(firebaseAuthErrorMessage(authError));
       setPending(false);
       return;
     }
 
-    if (!isFirebaseAdmin) {
+    if (!idToken) {
       setError("This Firebase account is not enabled as an admin.");
       setPending(false);
       return;
     }
 
-    let result: LoginState;
     try {
-      result = await loginAction(formData);
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${idToken}` },
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || `Admin session could not be created (${response.status}).`);
     } catch (loginError) {
       try {
         await signOutFirebaseAdmin();
@@ -49,18 +54,7 @@ export function LoginForm() {
         console.error("Could not clear the Firebase session after CMS sign-in failed.", signOutError);
       }
       console.error("Editorial sign-in failed.", loginError);
-      setError("Editorial sign-in could not be completed. Check the server logs and try again.");
-      setPending(false);
-      return;
-    }
-
-    if (result.status === "error") {
-      try {
-        await signOutFirebaseAdmin();
-      } catch (signOutError) {
-        console.error("Could not clear the Firebase session after CMS sign-in failed.", signOutError);
-      }
-      setError(result.error);
+      setError(loginError instanceof Error ? loginError.message : "Editorial sign-in could not be completed. Please try again.");
       setPending(false);
       return;
     }

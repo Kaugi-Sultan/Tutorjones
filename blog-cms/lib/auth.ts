@@ -26,6 +26,14 @@ export function adminEmail() {
   return email;
 }
 
+export function isAdminEmail(email: string) {
+  const allowed = new Set([
+    adminEmail(),
+    ...(process.env.ADMIN_EMAILS ?? "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean),
+  ]);
+  return allowed.has(email.trim().toLowerCase());
+}
+
 export function verifyPasswordHashConfigured() {
   const hash = process.env.ADMIN_PASSWORD_HASH;
   if (!hash || !/^\$2[aby]\$\d\d\$/.test(hash)) {
@@ -46,7 +54,7 @@ export function createSessionToken(email: string, expiresAt?: number) {
   return `${payload}.${signature(payload)}`;
 }
 
-export function verifySessionToken(token: string | undefined, expectedEmail: string) {
+export function verifySessionToken(token: string | undefined, expectedEmail?: string) {
   if (!token) return false;
   const [payload, providedSignature, extra] = token.split(".");
   if (!payload || !providedSignature || extra) return false;
@@ -63,7 +71,7 @@ export function verifySessionToken(token: string | undefined, expectedEmail: str
     };
     return (
       typeof data.email === "string" &&
-      data.email === expectedEmail &&
+      (expectedEmail ? data.email === expectedEmail : isAdminEmail(data.email)) &&
       typeof data.exp === "number" &&
       data.exp > Math.floor(Date.now() / 1000)
     );
@@ -78,7 +86,7 @@ export async function isAdmin() {
   if (!token) return false;
 
   try {
-    return verifySessionToken(token, adminEmail());
+    return verifySessionToken(token);
   } catch {
     return false;
   }

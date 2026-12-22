@@ -1,6 +1,6 @@
 import { applicationDefault, cert, getApps, initializeApp, type ServiceAccount } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { adminEmail, setAdminSession } from "@/lib/auth";
+import { isAdminEmail, setAdminSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
   }
 
   const email = decodedToken.email?.trim().toLowerCase();
-  if (decodedToken.admin !== true || email !== adminEmail()) {
+  if (decodedToken.admin !== true || !email || !isAdminEmail(email)) {
     return errorResponse(403, "This Firebase account is not authorized for the editorial desk.", formSubmission);
   }
 
