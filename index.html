@@ -1612,6 +1612,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
       <li><button onclick="showPage('howitworks')" id="nav-howitworks">How It Works</button></li>
       <li><button onclick="showPage('whyus')" id="nav-whyus">Why Us</button></li>
       <li><button onclick="showPage('whyus')" id="nav-reviews">Reviews</button></li>
+      <li><button onclick="showPage('blogs')" id="nav-blogs">Blogs</button></li>
       <li><button onclick="showPage('contact')" id="nav-contact">Contact</button></li>
     </ul>
     <div class="nav-cta">
@@ -1629,6 +1630,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
     <li><button onclick="showPage('howitworks');closeMobile()" id="mob-howitworks"><i class="fa-solid fa-gears" aria-hidden="true"></i> How It Works</button></li>
     <li><button onclick="showPage('whyus');closeMobile()" id="mob-whyus"><i class="fa-solid fa-star" aria-hidden="true"></i> Why Choose Us</button></li>
     <li><button onclick="showPage('whyus');closeMobile()" id="mob-reviews"><i class="fa-solid fa-star" aria-hidden="true"></i> Reviews</button></li>
+    <li><button onclick="showPage('blogs');closeMobile()" id="mob-blogs"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Blogs</button></li>
     <li><button onclick="showPage('contact');closeMobile()" id="mob-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Contact</button></li>
   </ul>
   <div class="mobile-cta">
@@ -1922,12 +1924,12 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(36,84,166,.35);outli
         <span>HOME</span><i>/</i><span aria-current="page">EXAM GUIDES</span>
       </div>
       <div class="blog-hero-grid">
-        <div>
+        <!-- <div>
           <span class="blog-kicker"><span class="blog-kicker-line"></span>TUTORJONES STUDY GUIDE</span>
           <h1>Prepare smarter.<br><em>Feel exam-ready.</em></h1>
-        </div>
+        </div> -->
         <div class="blog-hero-note">
-          <p>Practical study strategies for ATI TEAS, HESI A2, GED, NCLEX and nursing coursework.</p>
+          <p>Pass Your ATI, TEAS, HESI A2 & all Nursing Proctored Exams on the First Attempt</p>
           <span>PLAN  PRACTISE  PROGRESS</span>
         </div>
       </div>
@@ -2736,8 +2738,9 @@ function prefillBookingForm(){
 /* 
    PAGE NAVIGATION
  */
-// Change this once when the CMS is deployed.
-const BLOG_APP_URL=window.location.origin;
+// Production uses the deployed app origin. Local static previews use the CMS dev server.
+const isLocalStaticPreview=window.location.protocol==='file:' || (window.location.protocol==='http:' && window.location.port==='4173');
+const BLOG_APP_URL=isLocalStaticPreview?'http://localhost:3000':window.location.origin;
 const BLOG_ORIGIN=BLOG_APP_URL.replace(/\/+$/,'');
 const BLOG_API_URL=`${BLOG_ORIGIN}/api/public/posts`;
 let blogPosts=[];
@@ -2753,7 +2756,6 @@ function createBlogLink(text,post,className='blog-read'){
   const link=document.createElement('a');
   link.className=className;
   link.href=blogArticleUrl(post);
-  link.target='_blank';
   link.rel='noopener noreferrer';
   link.append(document.createTextNode(text+' '));
   const icon=document.createElement('i');
@@ -2772,7 +2774,6 @@ function createBlogCover(post,featured,index){
   const cover=document.createElement('a');
   cover.className=`blog-cover ${blogCoverClass(post.category)}${featured?' blog-cover-featured':''}`;
   cover.href=blogArticleUrl(post);
-  cover.target='_blank';
   cover.rel='noopener noreferrer';
   cover.setAttribute('aria-label',`Read ${post.title}`);
   const indexLabel=document.createElement('span');
@@ -2805,7 +2806,6 @@ function createBlogCard(post,index){
   const title=document.createElement('h3');
   const titleLink=document.createElement('a');
   titleLink.href=blogArticleUrl(post);
-  titleLink.target='_blank';
   titleLink.rel='noopener noreferrer';
   titleLink.textContent=post.title;
   title.appendChild(titleLink);
@@ -2913,7 +2913,6 @@ function renderBlogPosts(){
     const title=document.createElement('h3');
     const titleLink=document.createElement('a');
     titleLink.href=blogArticleUrl(post);
-    titleLink.target='_blank';
     titleLink.rel='noopener noreferrer';
     titleLink.textContent=post.title;
     title.appendChild(titleLink);
@@ -2985,6 +2984,9 @@ function showPage(id){
   if(id==='home')setTimeout(triggerHomeCounters,400);
   if(id==='contact')setTimeout(prefillBookingForm,150); // remember returning client details
 }
+
+const initialPage=new URLSearchParams(window.location.search).get('page');
+if(PAGES.includes(initialPage))showPage(initialPage);
 
 window.addEventListener('scroll',()=>{
   document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);

@@ -23,12 +23,30 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <span>Tutorjones<small>THE STUDY JOURNAL</small></span>
             </Link>
             <nav aria-label="Main navigation">
-              <Link href="/blog" className="nav-link">Journal</Link>
-              {admin ? (
-                <Link href="/admin" className="nav-admin">Editorial desk <span aria-hidden="true">↗</span></Link>
-              ) : (
-                <Link href="/admin/login" className="nav-admin">Editorial sign in <span aria-hidden="true">↗</span></Link>
-              )}
+              <div className="desktop-site-nav">
+                <Link href="/?page=home" className="nav-link">Home</Link>
+                <Link href="/?page=services" className="nav-link">Services</Link>
+                <Link href="/?page=howitworks" className="nav-link">How It Works</Link>
+                <Link href="/?page=whyus" className="nav-link">Why Us</Link>
+                <Link href="/?page=whyus" className="nav-link">Reviews</Link>
+                <Link href="/blog" className="nav-link nav-current" aria-current="page">Blogs</Link>
+                <Link href="/?page=contact" className="nav-link">Contact</Link>
+                {admin && (
+                  <Link href="/admin" className="nav-admin">Editorial desk <span aria-hidden="true">↗</span></Link>
+                )}
+              </div>
+              <details className="mobile-site-menu">
+                <summary>Menu</summary>
+                <div className="mobile-site-links">
+                  <Link href="/?page=home">Home</Link>
+                  <Link href="/?page=services">Services</Link>
+                  <Link href="/?page=howitworks">How It Works</Link>
+                  <Link href="/?page=whyus">Why Us</Link>
+                  <Link href="/?page=whyus">Reviews</Link>
+                  <Link href="/blog" aria-current="page">Blogs</Link>
+                  <Link href="/?page=contact">Contact</Link>
+                </div>
+              </details>
             </nav>
           </div>
         </header>

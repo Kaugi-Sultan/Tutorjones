@@ -45,23 +45,6 @@ export default async function BlogIndex({ searchParams }: { searchParams: Search
 
   return (
     <>
-      <section className="journal-intro">
-        <div className="shell">
-          <div className="breadcrumb"><span>HOME</span><i>/</i><span>THE JOURNAL</span></div>
-          <div className="intro-grid">
-            <div>
-              <span className="eyebrow"><span className="eyebrow-line" /> A NOTEBOOK FOR LEARNERS</span>
-              <h1>Ideas for your<br /><em>next study session.</em></h1>
-            </div>
-            <div className="intro-side">
-              <p>Clear, useful thinking for the work of learning. Find a way to plan, practise, and prepare that feels like your own.</p>
-              <span className="issue-mark">READ · REFLECT · RETURN</span>
-            </div>
-          </div>
-          <div className="intro-rule"><span>VOL. 01</span><span>THE TUTORJONES STUDY JOURNAL</span><span>AN OPEN NOTEBOOK</span></div>
-        </div>
-      </section>
-
       <section className="shell journal-content" aria-labelledby="latest-heading">
         <form className="filter-bar" action="/blog" method="get">
           <div className="filter-categories" aria-label="Filter by category">
@@ -145,13 +128,6 @@ export default async function BlogIndex({ searchParams }: { searchParams: Search
             {(term || selectedCategory) && <Link className="text-link" href="/blog">Clear filters <span aria-hidden="true">↗</span></Link>}
           </div>
         )}
-      </section>
-      <section className="journal-outro">
-        <div className="shell outro-inner">
-          <span className="outro-index">A SMALL REMINDER&nbsp; / &nbsp;01</span>
-          <p>There’s no single right way to learn.<br /><em>Take what helps. Leave what doesn’t.</em></p>
-          <span className="outro-stamp">TJ<br />✳</span>
-        </div>
       </section>
     </>
   );

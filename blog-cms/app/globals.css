@@ -32,8 +32,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .wordmark-light { color: var(--blue); }
 .wordmark small { display: block; margin-top: 6px; color: var(--muted); font: 600 8px/1 var(--sans); letter-spacing: .16em; }
 .header-inner nav { display: flex; align-items: center; gap: 30px; font-size: 12px; }
+.desktop-site-nav { display: flex; align-items: center; gap: 22px; }
+.mobile-site-menu { display: none; }
 .nav-link { color: var(--muted); }
-.nav-link:hover, .nav-admin:hover { color: var(--blue); }
+.nav-link:hover, .nav-admin:hover, .nav-current { color: var(--blue); }
+.nav-current { font-weight: 700; }
 .nav-admin { color: var(--ink); font-weight: 650; }
 .nav-admin span { margin-left: 5px; color: var(--blue); }
 
@@ -263,6 +266,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .delete-panel p { color: var(--muted); font-size: 10px; }
 
 @media (max-width: 860px) {
+  .desktop-site-nav { display: none; }
+  .mobile-site-menu { position: relative; display: block; }
+  .mobile-site-menu summary { cursor: pointer; color: var(--ink); font-size: 11px; font-weight: 700; list-style: none; }
+  .mobile-site-menu summary::-webkit-details-marker { display: none; }
+  .mobile-site-menu summary::after { content: " +"; color: var(--blue); }
+  .mobile-site-menu[open] summary::after { content: " −"; }
+  .mobile-site-links { position: absolute; z-index: 20; top: calc(100% + 17px); right: 0; display: grid; width: 190px; border: 1px solid var(--line); background: var(--white); box-shadow: 0 12px 30px rgba(23,50,77,.12); }
+  .mobile-site-links a { padding: 11px 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .mobile-site-links a:last-child { border-bottom: 0; }
+  .mobile-site-links a[aria-current="page"] { color: var(--blue); background: var(--blue-pale); }
   .intro-grid { gap: 38px; }
   .filter-bar { align-items: flex-start; flex-direction: column; }
   .filter-chip.active::after { bottom: -2px; }
@@ -287,6 +300,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .wordmark { font-size: 17px; }
   .wordmark-logo { width: 36px; height: 36px; flex-basis: 36px; }
   .header-inner nav { gap: 17px; font-size: 10px; }
+  .desktop-site-nav { display: none; }
+  .mobile-site-menu { position: relative; display: block; }
+  .mobile-site-menu summary { cursor: pointer; color: var(--ink); font-size: 11px; font-weight: 700; list-style: none; }
+  .mobile-site-menu summary::-webkit-details-marker { display: none; }
+  .mobile-site-menu summary::after { content: " +"; color: var(--blue); }
+  .mobile-site-menu[open] summary::after { content: " −"; }
+  .mobile-site-links { position: absolute; z-index: 20; top: calc(100% + 17px); right: 0; display: grid; width: 190px; border: 1px solid var(--line); background: var(--white); box-shadow: 0 12px 30px rgba(23,50,77,.12); }
+  .mobile-site-links a { padding: 11px 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .mobile-site-links a:last-child { border-bottom: 0; }
+  .mobile-site-links a[aria-current="page"] { color: var(--blue); background: var(--blue-pale); }
   .intro-grid { grid-template-columns: 1fr; gap: 22px; padding: 54px 0 35px; }
   .intro-grid h1 { font-size: clamp(48px,12vw,70px); }
   .intro-side { max-width: 440px; }
