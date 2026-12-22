@@ -141,6 +141,7 @@ npm run db:studio
 - **Docker cannot start:** Start Docker Desktop, then retry `docker compose up -d db`.
 - **Docker port 5433 is occupied:** Change the left-hand port in `docker-compose.yml` and the port in both database URLs. The container itself continues to listen on port 5432.
 - **Prisma cannot connect:** Check `docker compose ps`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and `POSTGRES_PASSWORD` in `.env`; then retry `npx prisma migrate deploy`.
+- **Editorial sign-in returns 403, "This Firebase account is not authorized for the editorial desk":** The Firebase account must have the `admin: true` custom claim, and its email must exactly match `ADMIN_EMAIL` or an entry in `ADMIN_EMAILS` on the deployed app. The sign-in form checks the claim before submitting, so if this error comes from `/api/admin/session`, check the production email allowlist first. Update the variables in the hosting provider's production environment settings and redeploy or restart the app for them to take effect.
 - **Login is unavailable:** Confirm `ADMIN_EMAIL`, the bcrypt `ADMIN_PASSWORD_HASH`, and an `ADMIN_SESSION_SECRET` of at least 32 characters. To clear a development lockout, remove its `LoginThrottle` row in Prisma Studio or wait 15 minutes.
 - **Empty journal:** Run `npm run db:seed` after the migration, or publish a post from the editorial desk.
 
